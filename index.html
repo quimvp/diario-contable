@@ -85,9 +85,25 @@ button:disabled{opacity:.55;cursor:default}
 .mark b{text-align:right;color:var(--green)}
 .mark .track div{background:#00947d;height:100%}
 @media(max-width:570px){.board,.recap{padding:12px}.recap{justify-content:center}.session{gap:8px}.metrics b{font-size:12px}.recap>div:last-child{min-width:100%}#summary{padding:8px}}
+/* Acceso a la ayuda desde el menú del logotipo y guía desplazable */
+.brand{position:relative}
+#brandMenu{padding:0;border:0;gap:0;position:relative}
+#brandMenu::after{content:"▾";font-size:12px;color:#007967;margin-right:8px}
+#brandMenu svg{margin-right:4px}
+#helpMenu{position:absolute;top:calc(100% + 8px);left:0;z-index:5;padding:5px;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:0 6px 22px #192f4520}
+#helpMenu button{border:0;width:150px;justify-content:flex-start;font-size:15px}
+#help{width:640px;max-width:94vw;max-height:90dvh;padding:0}
+#help>form{position:sticky;top:0;background:white;padding:13px 20px;border-bottom:1px solid var(--line)}
+.guideBody{padding:0 22px 22px}
+.guideBody h3{margin:21px 0 10px;text-transform:none;color:var(--green);font-size:18px;letter-spacing:0}
+.guideBody ol,.guideBody ul{padding-left:21px}
+.guideBody li{margin:9px 0}
+.guideBody li::marker{font-weight:bold;color:var(--green)}
+.example{background:#e4f5f0;padding:13px;border-radius:10px}
+@media(max-width:390px){#guide svg{display:none}nav{gap:4px;padding-inline:8px}#guide{padding:6px 4px}}
 </style>
 <body>
-<header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
+<header><nav><div class="brand"><button id="brandMenu" aria-label="Menú de ayuda" title="Menú de ayuda" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
 <main>
 <aside><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div><button id="showSummary" class="link">Ver resultados</button></div><div id="list"></div></aside>
 <section>
@@ -108,7 +124,36 @@ button:disabled{opacity:.55;cursor:default}
 <div id="feedback" aria-live="polite"></div>
 </section></main>
 <dialog id="summary" aria-label="Resultados del bloque"><form method="dialog"><button>Cerrar</button></form><div id="overview"></div></dialog>
-<dialog id="help"><h2>Cómo practicar</h2><p>Selecciona un bloque y elige un ejercicio de su lista. En móvil pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar ejercicios en JSON. Cada bloque conserva su progreso por separado en este navegador.</p><p>Lee el enunciado. Cada fila representa un apunte. Busca la cuenta por código o nombre y selecciónala de la lista de cuentas del PGC incluidas en la práctica.</p><p>Escribe un importe positivo en el Debe o en el Haber de cada fila. Usa la coma para los céntimos. Puedes dejar filas vacías y añadir otras.</p><p>Pulsa el icono de calculadora de la barra del asiento. Usa las teclas o el ratón. Para calcular el IVA, escribe 200 × 21 % =. Las operaciones se realizan en orden. C reinicia y Esc cierra sin borrar el resultado.</p><p>Comprueba la diferencia y pulsa «Validar asiento». La corrección revisa las cuentas y los importes, en cualquier orden. Puedes consultar la solución y volver a intentarlo.</p><h2>Cómo se puntúa</h2><p>Cada ejercicio vale 100 puntos. Cada validación después de la primera resta 10 puntos, hasta 30. Consultar la pista resta 10 una sola vez. Dispones de tres minutos por asiento. Cada minuto completo adicional resta 2 puntos, hasta 10.</p><p>El reloj empieza al abrir el ejercicio y se pausa al cambiar de pestaña o ejercicio, consultar esta guía o ver resultados. Limpiar conserva el tiempo y los intentos.</p><p>La nota es el máximo restante multiplicado por la proporción de apuntes correctos, redondeada al entero más cercano. Las filas inválidas o sobrantes aumentan el total evaluado. Tras acertar, puedes practicar de nuevo. El resumen usa tu mejor intento completo por ejercicio. Los completados antes de esta actualización aparecen con ✓ hasta que vuelvas a resolverlos.</p><p>El progreso se guarda en este navegador cuando el almacenamiento está disponible. Limpiar borra solo la respuesta del ejercicio actual.</p><form method="dialog"><button class="primary">Entendido</button></form></dialog>
+<!-- Ayuda de DiarioContable ordenada según el recorrido del alumno -->
+<dialog id="help" aria-labelledby="helpTitle">
+ <form method="dialog" class="flex"><h2 id="helpTitle">Ayuda · DiarioContable</h2><button aria-label="Cerrar ayuda" autofocus>✕</button></form>
+ <div class="guideBody">
+ <h3>1. Objetivo de la web</h3>
+ <p>Practica cómo registrar las operaciones de una empresa en el libro diario según el Plan General Contable (PGC). Aprenderás a elegir las cuentas, decidir qué va en el Debe y en el Haber y comprobar que el asiento cuadra.</p>
+ <p>Cada corrección explica la solución para que puedas entender tus errores y mejorar a tu ritmo. El progreso se guarda por bloque en este navegador si el almacenamiento está disponible.</p>
+ <h3>2. Cómo responder a cada ejercicio</h3>
+ <ol>
+ <li><b>Elige un bloque y un ejercicio.</b> En el móvil, pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar otros ejercicios en JSON.</li>
+ <li><b>Lee el enunciado.</b> Identifica la operación, los importes y el IVA. Si se piden varios asientos, completa cada plantilla por separado.</li>
+ <li><b>Busca cada cuenta</b> por código o nombre. Dedica una fila a cada apunte. Introduce un importe positivo en una sola columna, Debe o Haber. Usa la coma para los céntimos. Puedes añadir filas o dejarlas vacías.</li>
+ <li><b>Comprueba los totales.</b> La diferencia debe ser cero. Para hacer cálculos, pulsa la calculadora de la barra del asiento. Por ejemplo, 200 × 21 % = 42. La tecla C reinicia la calculadora y Esc la cierra. Si necesitas orientación, pulsa «Pista».</li>
+ <li><b>Pulsa «Validar asiento».</b> Se revisan las cuentas, la columna y los importes en cualquier orden. Si hay errores, lee la explicación, corrige los apuntes y vuelve a validar. Cuando aciertes, puedes seguir con otro ejercicio o practicar de nuevo.</li>
+ </ol>
+ <h3>3. Cómo se calcula la puntuación final</h3>
+ <p>Cada ejercicio parte de <b>100 puntos</b>. El máximo que puedes obtener se ajusta según estos criterios.</p>
+ <ul>
+ <li><b>Intentos.</b> La primera validación es gratuita. Cada validación adicional resta 10 puntos, hasta un máximo de 30.</li>
+ <li><b>Pista.</b> Consultarla resta 10 puntos una sola vez por ejercicio, aunque vuelvas a abrirla.</li>
+ <li><b>Tiempo.</b> Dispones de 3 minutos por asiento sin descuento. Cada minuto completo adicional resta 2 puntos, hasta un máximo de 10.</li>
+ </ul>
+ <p>El reloj comienza al abrir el ejercicio. Se pausa al cambiar de pestaña o ejercicio y al consultar la ayuda o los resultados. «Limpiar» borra la respuesta y conserva el tiempo, los intentos y el uso de la pista.</p>
+ <p><b>Nota de cada respuesta.</b> Multiplicamos el máximo disponible por la proporción de apuntes correctos y redondeamos al entero más cercano. Los apuntes incorrectos o sobrantes pueden aumentar el total evaluado. Solo completas el ejercicio cuando todo es correcto.</p>
+ <p class="example">Si aciertas al segundo intento con una pista y dentro del tiempo previsto, consigues <b>100 − 10 − 10 = 80 puntos</b>.</p>
+ <p><b>Nota final del bloque.</b> En «Ver resultados» verás la media redondeada de tus mejores notas en los ejercicios resueltos correctamente. Los pendientes y los completados sin nota no entran en la media. Si repites un ejercicio, conservas tu mejor resultado.</p>
+ <p class="example">Con tres ejercicios resueltos y notas de 80, 90 y 100, tu media es <b>(80 + 90 + 100) ÷ 3 = 90 puntos</b>.</p>
+ <form method="dialog"><button class="primary">Entendido</button></form>
+ </div>
+</dialog>
 <dialog id="calculator" aria-labelledby="calcTitle">
 <div class="flex"><h2 id="calcTitle">Calculadora</h2><button class="plain" aria-label="Cerrar calculadora" onclick="calc.close()">✕</button></div>
 <div id="screen"><small id="pending"></small><output id="result">0</output></div><div id="keys"></div>
@@ -573,7 +618,24 @@ $('entries').oninput=update
 $('clear').onclick=()=>{if(timing().finished)return $('repeat').click();$('entries').innerHTML='';delete drafts[current];openCase(current)}
 $('validate').onclick=()=>validate()
 $('tip').onclick=()=>{if(!timing().finished){timing().hint=true;checkpoint();persist();indicators()}$('hint').hidden=!$('hint').hidden;$('tip').setAttribute('aria-expanded',!$('hint').hidden);if(!$('hint').hidden)$('hint').scrollIntoView({block:'nearest'})}
-$('guide').onclick=()=>{pause();$('help').showModal()}
+// Ambos accesos abren la misma guía y detienen el reloj de práctica.
+function toggleHelpMenu(open){
+ $('helpMenu').hidden=!open
+ $('brandMenu').setAttribute('aria-expanded',String(open))
+}
+$('brandMenu').onclick=()=>toggleHelpMenu($('helpMenu').hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('.brand'))toggleHelpMenu(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('.brand'))toggleHelpMenu(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('helpMenu').hidden){toggleHelpMenu(false);$('brandMenu').focus()}
+})
+$('guide').onclick=$('helpItem').onclick=()=>{
+ if(!$('helpMenu').hidden)$('brandMenu').focus()
+ toggleHelpMenu(false)
+ pause()
+ $('help').showModal()
+ $('help').scrollTop=0
+}
 $('mobile').onclick=()=>{
  const open=document.querySelector('aside').classList.toggle('open')
  $('mobile').setAttribute('aria-expanded',open)
