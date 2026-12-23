@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diario Contable · Práctica de asientos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#192f45;font:15px/1.5 "Segoe UI",sans-serif;--green:#007967;--line:#dfe6eb}
+button,input{font:inherit;color:inherit}button{background:white;border:1px solid var(--line);border-radius:9px;cursor:pointer;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+button:hover{background:#edf4f5}button:focus-visible,input:focus{outline:2px solid #009780;outline-offset:1px}
+svg{vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid var(--line)}
+nav,main{max-width:1250px;margin:auto;padding:0 32px;display:flex;gap:30px}
+nav{height:74px;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:750;letter-spacing:-.7px;display:flex;align-items:center}.brand span,.link{color:var(--green)}.brand svg{margin-right:11px}
+main{align-items:flex-start;margin:34px auto}aside,article,dialog{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 5px #18365305}
+aside{width:294px;flex:none;padding:22px 14px}section{flex:1;min-width:0}h1,h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:-.35px}h3,.tag{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:#687b8f}
+.progress{padding:0 9px 23px;border-bottom:1px solid var(--line)}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}
+small,.muted{color:#607386;font-size:13px}.progress p{margin:15px 0 7px}.track{background:#e8eef1;border-radius:6px;overflow:hidden;height:6px}#fill{background:#039984;height:100%}
+aside h3{margin:23px 10px 9px}aside button{width:100%;justify-content:flex-start;border:0;text-align:left;font-weight:500;gap:11px;padding:11px 9px;line-height:1.3}
+.num{border:1px solid var(--line);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:12px;color:#607386;flex:none}
+.active{color:var(--green);background:#e4f6f0;font-weight:650}.active .num,.done,.primary{background:var(--green);color:white;border-color:transparent}.primary:hover{background:#005e51}
+.hero{background:#e4f5f0;border:1px solid #cce9e0;border-radius:16px;padding:26px 28px;display:flex;align-items:center;gap:12px}.tag{color:#007361}.art{width:23%;max-width:185px}
+h1{font-size:clamp(23px,2.2vw,31px);letter-spacing:-.8px;line-height:1.2;margin:9px 0 12px}.hero p{line-height:1.65;color:#294559;font-size:16px}
+article{margin:22px 0;overflow:hidden}.bar{padding:17px 23px}.bar h2{display:flex;align-items:center;gap:10px}.bar svg,.link{color:var(--green)}.link,.plain{border:0;background:transparent;padding:7px}.plain{color:#617487}
+.row{display:grid;grid-template-columns:28px 1fr 19% 19% 30px;gap:12px;align-items:center;padding:6px 21px}
+.head,.total{background:#f7f9fb;border-block:1px solid var(--line);padding-block:11px;font-size:13px;font-weight:600;color:#50657a}
+.row>:nth-child(3),.row>:nth-child(4){text-align:right}.head>:nth-child(n+3){padding-right:11px}
+input{width:100%;min-width:0;padding:10px 11px;background:white;border:1px solid #d6dfe6;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums}input::placeholder{color:#8493a3}
+.rows{padding:9px 0 0}.row small{text-align:center}.add{margin:2px 0 13px 53px}.total{font-size:15px;color:inherit;padding-block:15px;border-bottom:none;font-variant-numeric:tabular-nums}.total b{padding-right:10px}
+.diff{padding:11px 24px;border-top:1px solid var(--line);font-size:14px;color:#526677}.actions{display:flex;gap:12px;flex-wrap:wrap}.actions .primary{margin-left:auto;padding:12px 21px}
+#hint,.result{margin:16px 0;padding:18px 22px;background:#fff6dd;border-radius:12px;color:#764800}.ok{background:#def6ec;color:#006654}
+.result h2{margin-bottom:6px}.solution{margin-top:12px;background:white;padding:18px;border-radius:10px;color:#192f45}.solution p{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+dialog{max-width:min(500px,92vw);color:inherit;padding:26px}dialog::backdrop{background:#142d4566}dialog p{margin:14px 0}
+#mobile{display:none}[hidden]{display:none!important}
+@media(max-width:1000px){nav,main{padding:0 16px;gap:16px}aside{width:244px}.art{display:none}.row{gap:7px;padding-inline:12px}}
+@media(max-width:810px){main{display:block;margin:16px auto}aside{width:100%;margin-bottom:15px;padding:12px}.progress{padding:0;border:0}#mobile{display:flex}aside:not(.open) #list{display:none}.progress p{margin:6px 0}.hero{padding:20px}nav{height:62px}.brand{font-size:18px}nav button{padding:7px;font-size:12px}}
+@media(max-width:570px){.row{grid-template-columns:20px 1fr 1fr 28px}.row input:nth-child(2){grid-column:2/4}.row input:nth-child(3){grid-column:2}.row button{grid-column:4;grid-row:1}.head{display:none}.rows .row{border-bottom:1px solid var(--line);padding-block:10px}.total{display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap}.total span:empty{display:none}.total b:before{content:attr(data-side);display:block;font-weight:400}.bar{padding:12px}.actions{gap:5px}.actions button,.actions .primary{padding:10px;font-size:13px}.add{margin-left:31px}.solution,.result{padding:10px}td,th{font-size:12px;padding:5px 2px}.brand svg{width:30px;margin-right:5px}input{font-size:16px}}
+/* Mantiene los encabezados junto a los importes en pantallas estrechas. */
+@media(max-width:570px){
+ .row input:nth-child(3),.row input:nth-child(4){grid-row:3}
+ .row input:nth-child(4){grid-column:3}
+ .rows .row:before,.rows .row:after{grid-row:2;text-align:right;font-size:12px;color:#526677;padding-right:10px}
+ .rows .row:before{content:"Debe";grid-column:2}
+ .rows .row:after{content:"Haber";grid-column:3}
+}
+/* Selector y acciones de la biblioteca */
+.library{margin:0 8px 17px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.library label{font-size:13px;font-weight:600;color:#50657a}
+select{display:block;width:100%;margin:7px 0 3px;padding:10px 6px;border:1px solid #b9d5ce;color:#006654;background:#f2fbf8;border-radius:8px;font:600 14px "Segoe UI",sans-serif}
+#message{color:#a63619}
+aside,section,dialog{overflow-wrap:anywhere}
+#file{margin-top:8px}
+@media(min-width:811px){aside{max-height:calc(100vh - 60px);display:flex;flex-direction:column;position:sticky;top:24px}#list{position:relative;overflow:auto;min-height:110px;padding-bottom:15px}}
+@media(max-width:810px){.library{display:flex;align-items:center;gap:8px;margin:0 0 9px}.library label{flex:1;min-width:0}.library button{width:auto;align-self:end}}
+/* Ventana de cálculo accesible desde cada asiento */
+#calculator{width:336px;padding:18px}
+#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#keys button{font-size:18px;padding:9px}
+#keys button:nth-child(4n){background:#e4f5f0;color:var(--green)}
+#screen{background:#f2f6f7;padding:9px 13px;text-align:right;border-radius:10px;margin:12px 0;font-variant-numeric:tabular-nums}
+#pending{display:block;min-height:20px}
+#result{font-size:24px}
+.calcButton{padding:8px;flex:none}
+@media(max-width:570px){.bar small{display:none}}
+</style>
+<body>
+<header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
+<main>
+<aside><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div></div><div id="list"></div></aside>
+<section>
+<div class="hero"><div style="flex:1"><div class="tag" id="tag"></div><h1 id="title"></h1><p id="question"></p></div>
+<!-- Ilustración vectorial de una factura y mercancías -->
+<svg class="art" viewBox="0 0 200 160" aria-hidden="true">
+<ellipse cx="104" cy="142" rx="85" ry="10" fill="#bddfd5"/>
+<circle cx="105" cy="80" r="73" fill="#c9ede2"/>
+<g stroke="#175054" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(10 125 70)"><rect x="81" y="15" width="92" height="122" rx="7" fill="#57b9a2"/><rect x="76" y="11" width="92" height="122" rx="7" fill="#fff"/><path d="M91 30h32m-32 8h19M91 56h61M91 69h36m12 0h13M91 82h36m12 0h13m-61 13h61" /><path d="M139 27h13m-13 5h11m3-10c-14-10-15 24 0 15" stroke="#008573" fill="none"/></g>
+<path d="M14 78l50-22 52 21v49l-50 22-52-22z" fill="#ffda91"/><path d="M66 100l50-23v49l-50 22z" fill="#eaa95b"/><path d="M14 78l52 22m-32-31 52 22v18l12-5V85L46 64z" fill="#fff0c8"/><path d="M25 111l14 6m-14 0 8 4"/>
+<circle cx="155" cy="119" r="25" fill="#008975"/><path d="M144 119l8 8 15-17" stroke="white" stroke-width="5" fill="none"/>
+<path d="M42 25v14m-7-7h14m132 40v10m-5-5h10" stroke="#008975"/></g></svg></div>
+<div id="hint" hidden></div><div id="entries"></div>
+<div class="actions"><button id="clear" class="plain" data-icon="reset">Limpiar</button><button id="tip" data-icon="bulb">Pista</button><button id="validate" class="primary" data-icon="check">Validar asiento</button></div>
+<div id="feedback" aria-live="polite"></div>
+</section></main>
+<dialog id="help"><h2>Cómo practicar</h2><p>Selecciona un bloque y elige un ejercicio de su lista. En móvil pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar ejercicios en JSON. Cada bloque conserva su progreso por separado en este navegador.</p><p>Lee el enunciado. Cada fila representa un apunte. Busca la cuenta por código o nombre y selecciónala de la lista de cuentas del PGC incluidas en la práctica.</p><p>Escribe un importe positivo en el Debe o en el Haber de cada fila. Usa la coma para los céntimos. Puedes dejar filas vacías y añadir otras.</p><p>Pulsa el icono de calculadora de la barra del asiento. Usa las teclas o el ratón. Para calcular el IVA, escribe 200 × 21 % =. Las operaciones se realizan en orden. C reinicia y Esc cierra sin borrar el resultado.</p><p>Comprueba la diferencia y pulsa «Validar asiento». La corrección revisa las cuentas y los importes, en cualquier orden. Puedes consultar la solución y volver a intentarlo.</p><p>El progreso se guarda en este navegador cuando el almacenamiento está disponible. Limpiar borra solo la respuesta del ejercicio actual.</p><form method="dialog"><button class="primary">Entendido</button></form></dialog>
+<dialog id="calculator" aria-labelledby="calcTitle">
+<div class="flex"><h2 id="calcTitle">Calculadora</h2><button class="plain" aria-label="Cerrar calculadora" onclick="calc.close()">✕</button></div>
+<div id="screen"><small id="pending"></small><output id="result">0</output></div><div id="keys"></div>
+</dialog>
+<dialog id="importer"><h2>Subir bloque</h2>
+<p>Descarga el ejemplo y edítalo en un editor de texto. Cambia el nombre y copia el ejercicio las veces que necesites. Puedes incluir varios asientos por ejercicio.</p>
+<button id="template">Descargar plantilla JSON</button>
+<p>Indica los importes positivos con punto decimal. Agrupa los apuntes por cuenta en «debe» y «haber». Añade en «cuentas» los códigos nuevos y sus nombres.</p>
+<label>Selecciona el archivo JSON para importarlo en este navegador.<input id="file" type="file" accept=".json,application/json"></label>
+<p id="message" role="alert"></p><form method="dialog"><button>Cerrar</button></form></dialog>
+<datalist id="accounts"></datalist>
+<script>
+const $=id=>document.getElementById(id)
+const icons={book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',check:'M4 12l5 5L20 6',reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',bulb:'M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 6 0 0 1 14 0c0 5-4 5-4 8z',plus:'M12 4v16M4 12h16',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',grid:'M3 4h18v16H3zM3 9h18M10 9v11'}
+const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon)+b.innerHTML)
+// Catálogo de práctica y asientos modelo. Los importes negativos representan abonos.
+let names={406:'Envases y embalajes a devolver a proveedores',437:'Envases y embalajes a devolver por clientes',438:'Anticipos de clientes',601:'Compras de materias primas',609:'Rappels por compras',624:'Transportes',701:'Ventas de productos terminados',703:'Ventas de subproductos y residuos',704:'Ventas de envases y embalajes',708:'Devoluciones de ventas y operaciones similares',709:'Rappels sobre ventas',100:'Capital social',170:'Deudas a largo plazo con entidades de crédito',216:'Mobiliario',218:'Elementos de transporte',2818:'Amortización acumulada de elementos de transporte',300:'Mercaderías',400:'Proveedores',401:'Proveedores, efectos comerciales a pagar',410:'Acreedores por prestaciones de servicios',430:'Clientes',4310:'Efectos comerciales en cartera',4311:'Efectos comerciales descontados',440:'Deudores',465:'Remuneraciones pendientes de pago',472:'H. P., IVA soportado',4751:'H. P., acreedora por retenciones practicadas',476:'Organismos de la Seguridad Social, acreedores',477:'H. P., IVA repercutido',5208:'Deudas por efectos descontados',570:'Caja, euros',572:'Bancos c/c',600:'Compras de mercaderías',602:'Compras de otros aprovisionamientos',606:'Descuentos sobre compras por pronto pago',608:'Devoluciones de compras y operaciones similares',621:'Arrendamientos y cánones',626:'Servicios bancarios y similares',628:'Suministros',629:'Otros servicios',640:'Sueldos y salarios',642:'Seguridad Social a cargo de la empresa',662:'Intereses de deudas',665:'Intereses por descuento de efectos',681:'Amortización del inmovilizado material',700:'Ventas de mercaderías',705:'Prestaciones de servicios',706:'Descuentos sobre ventas por pronto pago'}
+const label=c=>c+' · '+names[c]
+const basics=[
+['Compra de mercaderías','Comercial Pirineus, S.L. compra mercaderías a crédito por <b>2.000 €</b> más un <b>21 % de IVA</b>. Registra la factura en el libro diario.','Separa la base y el IVA deducible. La deuda con el proveedor incluye ambos importes.',
+['',{600:2000,472:420,400:-2420},'La compra se carga en la 600. El IVA soportado deducible es 2.000 × 21 % = 420 € y se carga en la 472. Como se compra a crédito, la deuda aumenta en el Haber de la 400 por 2.420 €.']],
+['Venta de mercaderías','Vendemos mercaderías por <b>4.500 €</b> más IVA del 21 %. El cliente paga <b>1.500 €</b> por transferencia y deja el resto pendiente a 30 días. Registra la venta y el cobro en un único asiento.','Divide el total de la factura entre el ingreso en el banco y la deuda del cliente.',
+['',{572:1500,430:3945,700:-4500,477:-945},'Abonamos la venta (700) y el IVA repercutido (477) de 945 €. De los 5.445 € facturados, entran 1.500 € en el banco (572) y quedan 3.945 € por cobrar (430). Ambos activos aumentan en el Debe.']],
+['Suministros','Recibimos una factura de electricidad de <b>320 €</b> más IVA del 21 %. Queda pendiente de pago.','La electricidad es un servicio. Distingue al acreedor de un proveedor de mercaderías.',
+['',{628:320,472:67.2,410:-387.2},'Cargamos el gasto de electricidad (628) y el IVA deducible (472) de 320 × 21 % = 67,20 €. Abonamos la deuda por el servicio (410) por 387,20 €.']],
+['Pago a proveedores','Debemos <b>2.420 €</b> por una compra de 2.000 € más IVA del 21 %. Después de la factura, el proveedor concede un descuento por pronto pago de <b>100 €</b> más su IVA y emite una factura rectificativa. Pagamos por banco. Registra todo en un asiento.','Cancela la deuda original y reduce el IVA soportado en la parte del descuento.',
+['',{400:2420,606:-100,472:-21,572:-2299},'Cargamos la 400 para cancelar los 2.420 €. El descuento posterior se abona en la 606 y reduce el IVA soportado (472) en 21 €. Salen del banco (572) 2.420 − 100 − 21 = 2.299 €.']],
+['Nómina del mes','Registramos y pagamos por banco una nómina de <b>3.000 € brutos</b>. La Seguridad Social de la empresa es de 900 € y la del trabajador de 190 €. La retención de IRPF es de 450 €. Haz un único asiento.','Solo la cuota del trabajador y el IRPF reducen el salario líquido.',
+['',{640:3000,642:900,476:-1090,4751:-450,572:-2360},'Los gastos son el bruto (640) y la cuota empresarial (642). Se deben 900 + 190 = 1.090 € a la Seguridad Social (476) y 450 € a Hacienda (4751). El banco (572) paga 3.000 − 190 − 450 = 2.360 €.']],
+['Efectos comerciales','Un cliente acepta una letra por su deuda de <b>1.210 €</b>. La descontamos en el banco con recurso. El banco cobra 45 € de intereses y 10 € de comisiones. Registra las tres fases.','Sigue el recorrido del derecho de cobro. Al anticipar el dinero, el banco mantiene el derecho a reclamar el nominal si hay impago.',
+['1. Aceptación de la letra',{4310:1210,430:-1210},'El derecho de cobro deja de figurar en clientes (430) y pasa a efectos en cartera (4310) por el mismo nominal.'],
+['2. Envío al descuento',{4311:1210,4310:-1210},'La letra sale de cartera (4310) y se reclasifica como efecto descontado (4311).'],
+['3. Abono del banco',{572:1155,665:45,626:10,5208:-1210},'El banco anticipa 1.210 − 45 − 10 = 1.155 € (572). Los intereses (665) y la comisión (626) son gastos. La deuda con el banco (5208) se reconoce por el nominal completo.']],
+['Amortización','Un vehículo de <b>24.000 €</b> se compra y entra en servicio el 1 de julio. Su vida útil es de 6 años y su valor residual es cero. Registra la amortización lineal a 31 de diciembre por meses completos.','Calcula la cuota anual y prorratéala por los meses de uso.',
+['',{681:2000,2818:-2000},'La cuota anual es 24.000 ÷ 6 = 4.000 €. Por seis meses corresponden 4.000 × 6/12 = 2.000 €. Cargamos el gasto (681) y abonamos la amortización acumulada del vehículo (2818).']]
+]
+// Exercicis 5. Se precisa qué movimiento se pide en los descuentos y el anticipo.
+const repas=[
+['Compra de matèries primeres','Comprem matèries primeres per 10.000 € amb un descompte comercial del 4 % i 200 € de transport inclosos a la factura. Pagarem a 90 dies.','Resta el descompte abans de sumar el transport.',
+['',{601:9800,472:2058,400:-11858},'El cost de compra és 10.000 − 400 + 200 = 9.800 € (601). Hi afegim 2.058 € d’IVA suportat (472). El deute amb el proveïdor (400) és de 11.858 €.']],
+['Defectes de qualitat','Després de rebre les matèries primeres, el proveïdor concedeix un descompte de 400 € per defectes de qualitat. La factura està pendent.','El descompte posterior redueix el deute i l’IVA deduïble.',
+['',{400:484,608:-400,472:-84},'El descompte per defectes s’abona a la 608. L’IVA suportat baixa 84 € (472) i el deute amb el proveïdor disminueix 484 € (400 al Deure).']],
+['Ràpel per compres','El proveïdor ens concedeix un ràpel de 300 € per haver assolit el volum de comandes pactat. Es descompta del saldo pendent.','El motiu de la rebaixa és el volum de compres.',
+['',{400:363,609:-300,472:-63},'Abonem el ràpel (609) i els 63 € de reducció de l’IVA (472). Carreguem 363 € a la 400 perquè devem menys al proveïdor.']],
+['Pagament anticipat','Al cap de 30 dies decidim avançar el pagament i obtenim un descompte de 90 €. Registra només la rectificació pel descompte, abans de pagar.','Calcula la reducció del deute amb l’IVA inclòs.',
+['',{400:108.9,606:-90,472:-18.9},'Abonem 90 € a la 606 pel descompte per pagament immediat i 18,90 € a la 472. La reducció del deute és de 108,90 € (400).']],
+['Venda i transport','Venem a crèdit productes acabats per 7.000 € amb un descompte comercial del 3 % en factura. Paguem per banc 100 € més IVA de transport a càrrec nostre. Fes dos assentaments.','El transport és una despesa del venedor i es registra a part.',
+['1. Venda',{430:8215.9,701:-6790,477:-1425.9},'La venda neta (701) és de 7.000 − 210 = 6.790 €. Amb 1.425,90 € d’IVA repercutit (477), el client ens deu 8.215,90 € (430).'],
+['2. Transport',{624:100,472:21,572:-121},'Carreguem el transport (624) i l’IVA suportat (472). Surten del banc (572) 100 + 21 = 121 €.']],
+['Devolució de vendes','El client retorna productes per valor de 600 € per un error en la comanda. La venda encara està pendent de cobrament.','La devolució redueix el dret de cobrament.',
+['',{708:600,477:126,430:-726},'Carreguem la devolució (708) i reduïm l’IVA repercutit (477) en 126 €. Abonem 726 € a clients (430) perquè ens deuen menys.']],
+['Ràpel per vendes','Concedim al client un ràpel de 150 € pel volum de comandes. El deduïm de la factura pendent.','El ràpel concedit redueix les vendes i l’IVA repercutit.',
+['',{709:150,477:31.5,430:-181.5},'Carreguem el ràpel (709) i els 31,50 € d’IVA (477). El saldo del client disminueix en 181,50 € al costat de l’Haver (430).']],
+['Descompte al client','Al cap de 30 dies el client decideix pagar i li concedim un descompte de 100 € per pagament immediat. Registra només el descompte, abans del cobrament.','La rebaixa es concedeix després de facturar.',
+['',{706:100,477:21,430:-121},'El descompte concedit (706) i la reducció de l’IVA repercutit (477) van al Deure. Abonem 121 € a la 430 per reduir el dret de cobrament.']],
+['Compra amb envasos','Comprem a crèdit mercaderies per 1.100 € i envasos retornables per 500 €.','Els envasos formen part de la base imposable, però els podem retornar.',
+['',{600:1100,406:500,472:336,400:-1936},'Separem les mercaderies (600) dels envasos retornables (406). L’IVA és el 21 % de 1.600 €, és a dir, 336 € (472). Devem 1.936 € (400).']],
+['Retorn i compra d’envasos','Dels 500 € d’envasos retornables facturats pel proveïdor, en retornem 400 € i ens en quedem 100 €. Registra les dues operacions en un sol assentament.','Rectifica l’IVA només pels envasos retornats.',
+['',{400:484,602:100,406:-500,472:-84},'Cancel·lem els 500 € de la 406. Els 100 € que conservem passen a compres (602). Els 400 € retornats redueixen l’IVA suportat en 84 € (472) i el deute en 484 € (400).']],
+['Venda amb embalatges','Venem a crèdit mercaderies per 2.000 €, embalatges no retornables per 100 € i embalatges retornables per 150 €.','Separa els embalatges venuts definitivament dels que el client pot tornar.',
+['',{430:2722.5,700:-2000,704:-100,437:-150,477:-472.5},'Abonem la venda (700), els embalatges venuts (704) i els retornables (437). L’IVA repercutit (477) és de 2.250 × 21 % = 472,50 €. Carreguem al client (430) 2.722,50 €.']],
+['Retorn del client','El client ens torna tots els embalatges retornables facturats per 150 €. Encara no ha pagat.','És el client qui retorna els embalatges a l’empresa.',
+['',{437:150,477:31.5,430:-181.5},'Cancel·lem els 150 € d’embalatges (437) i reduïm l’IVA repercutit (477) en 31,50 €. El client deu 181,50 € menys (430 a l’Haver).']],
+['Bestreta del client','Un client encarrega subproductes per 6.000 €. Ens anticipa per transferència bancària 500 € més IVA. Registra la bestreta.','L’IVA es merita en cobrar la bestreta. Encara no hem lliurat la comanda.',
+['',{572:605,438:-500,477:-105},'Al banc (572) entren 605 €. Abonem la bestreta (438) de 500 € i l’IVA repercutit (477) de 105 €. La venda es registrarà amb el lliurament.']],
+['Factura amb bestreta','Lliurem els subproductes i facturem la venda de 6.000 €. Ja havíem cobrat una bestreta de 500 € més IVA. El client pagarà la resta en 10 dies.','Descompta la base de la bestreta abans de calcular l’IVA pendent.',
+['',{438:500,430:6655,703:-6000,477:-1155},'Abonem la venda íntegra (703) i només l’IVA pendent (477), (6.000 − 500) × 21 % = 1.155 €. Cancel·lem la bestreta (438) i carreguem al client (430) 5.500 + 1.155 = 6.655 €.']]
+]
+// Biblioteca local. Cada bloque mantiene sus borradores y su progreso.
+const library=[
+ {nombre:'Fundamentos · 1.º y 2.º',items:basics,topics:basics.map((_,i)=>i<4?'1.º · Libro diario':'2.º · Operaciones avanzadas'),key:'diarioCFGS'},
+ {nombre:'Exercicis 5 · Repàs de tot',items:repas,topics:repas.map((_,i)=>['1 · Compres','2 · Vendes','3 · Envasos i embalatges','4 · Bestretes'][Math.floor(i/4)]),key:'diario.repas5'}
+]
+const catalog={...names}
+let active,cases,current=0,done,drafts,selected
+function switchBlock(index){
+ if(active){
+  active.last=current
+  saveDraft()
+  $('entries').replaceChildren()
+ }
+ selected=index
+ active=library[index]
+ cases=active.items
+ drafts=active.drafts??={}
+ if(!active.done){
+  let saved=[]
+  try{saved=JSON.parse(localStorage.getItem(active.key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<cases.length)}catch{}
+  active.done=new Set(saved)
+ }
+ done=active.done
+ names={...catalog,...active.extra}
+ $('accounts').replaceChildren(...Object.keys(names).sort().map(c=>new Option(label(c),label(c))))
+ $('pick').value=index
+ try{localStorage.diarioSelected=active.key}catch{}
+ openCase(active.last||0)
+}
+function refreshPicker(){
+ $('pick').replaceChildren(...library.map((b,i)=>new Option(b.nombre,i)))
+}
+$('pick').onchange=e=>switchBlock(Number(e.target.value))
+// Los textos de los archivos se muestran como texto plano.
+function escapeHtml(value){
+ const el=document.createElement('span')
+ el.textContent=value
+ return el.innerHTML
+}
+function required(s,field){
+ if(typeof s!=='string'||!s.trim())throw Error('Falta '+field+'.')
+ return s.trim()
+}
+const record=v=>v&&typeof v==='object'&&!Array.isArray(v)
+function parseBlock(data,key){
+ const nombre=required(data?.nombre,'el nombre del bloque')
+ if(!Array.isArray(data.ejercicios)||!data.ejercicios.length)throw Error('Añade al menos un ejercicio.')
+ const extra={},topics=[]
+ if(!record(data.cuentas??{}))throw Error('Revisa el catálogo de cuentas.')
+ for(const [code,name] of Object.entries(data.cuentas??{})){
+  if(!/^\d{3,10}$/.test(code))throw Error('Código de cuenta inválido.')
+  if(!catalog[code])extra[code]=escapeHtml(required(name,'el nombre de la cuenta '+code))
+ }
+ const items=data.ejercicios.map((e,i)=>{
+  const ref=' del ejercicio '+(i+1)
+  if(!Array.isArray(e?.asientos)||!e.asientos.length)throw Error('Faltan los asientos'+ref+'.')
+  topics.push(required(e.tema??'Práctica','el tema'+ref))
+  return [required(e.titulo,'el título'+ref),required(e.enunciado,'el enunciado'+ref),required(e.pista,'la pista'+ref),...e.asientos.map((a,j)=>{
+   const where=' en el asiento '+(j+1)+ref+'.'
+   let balance=0
+   const model={}
+   for(const [side,sign] of [['debe',1],['haber',-1]]){
+    if(!record(a?.[side])||!Object.keys(a[side]).length)throw Error('Falta el '+side+where)
+    for(const [code,n] of Object.entries(a[side])){
+     if(!/^\d{3,10}$/.test(code)||!(catalog[code]||extra[code]))throw Error('Define la cuenta '+code+' en «cuentas»'+where)
+     if(model[code])throw Error('Cuenta repetida'+where)
+     const amount=Math.round(n*100)
+     if(typeof n!=='number'||n<=0||!Number.isSafeInteger(amount)||amount/100!==n)throw Error('Importe inválido'+where)
+     balance+=sign*amount
+     model[code]=sign*n
+    }
+   }
+   if(balance)throw Error('El Debe y el Haber no cuadran'+where)
+   return [escapeHtml(a.titulo||'Asiento '+(j+1)),model,escapeHtml(required(a.explicacion,'la explicación'+where))]
+  })]
+ })
+ return {nombre,items,topics,key,extra}
+}
+// Importación y descarga de archivos JSON sin conexión.
+function importBlock(data){
+ const key='diario.custom.'+crypto.randomUUID()
+ const block=parseBlock(data,key)
+ if(library.some(b=>b.nombre.toLowerCase()===block.nombre.toLowerCase()))throw Error('Ya existe ese bloque. Cambia el nombre en el archivo para añadir otra versión.')
+ try{localStorage.setItem(key+'.data',JSON.stringify(data))}
+ catch{throw Error('No se pudo guardar el bloque. Comprueba el espacio y los permisos del navegador.')}
+ library.push(block)
+ refreshPicker()
+ switchBlock(library.length-1)
+}
+$('upload').onclick=()=>{$('message').textContent='';$('importer').showModal()}
+$('file').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ try{
+  importBlock(JSON.parse(await file.text()))
+  $('importer').close()
+ }catch(err){$('message').textContent=err instanceof SyntaxError?'JSON inválido. Comprueba las comillas y las comas.':err.message}
+ e.target.value=''
+}
+$('template').onclick=()=>{
+ const data={nombre:'Mi bloque de práctica',cuentas:{627:'Publicidad, propaganda y relaciones públicas'},ejercicios:[{tema:'Servicios',titulo:'Publicidad',enunciado:'Pagamos por banco una campaña de publicidad de 100 € más el 21 % de IVA.',pista:'Separa el gasto y el IVA soportado.',asientos:[{titulo:'Factura pagada',debe:{627:100,472:21},haber:{572:121},explicacion:'El gasto y el IVA soportado se cargan por separado. Del banco salen 121 €.'}]}]}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.download='plantilla-bloque.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+const groups=()=>cases[current].slice(3)
+function menu(){
+ $('count').textContent=done.size+' de '+cases.length+' completados'
+ $('fill').style.width=$('percent').textContent=Math.round(done.size/cases.length*100)+'%'
+ $('list').innerHTML=cases.map(([title],i)=>(active.topics[i]!==active.topics[i-1]?'<h3>'+escapeHtml(active.topics[i])+'</h3>':'')+'<button aria-current="'+(i===current)+'" class="'+(i===current?'active':'')+'" onclick="openCase('+i+')"><span class="num '+(done.has(i)?'done':'')+'">'+(done.has(i)?'✓':i+1)+'</span>'+escapeHtml(title)+'</button>').join('')
+}
+const blocks=()=>[...document.querySelectorAll('article')]
+const lines=a=>[...a.querySelectorAll('.rows .row')]
+const fields=r=>[...r.querySelectorAll('input')]
+function saveDraft(){
+ if(blocks().length)drafts[current]=blocks().map(a=>lines(a).map(r=>fields(r).map(f=>f.value)))
+}
+function openCase(i){
+ saveDraft()
+ current=i
+ if($('mobile').getAttribute('aria-expanded')==='true')$('mobile').click()
+ menu()
+ $('tag').textContent='Ejercicio '+String(i+1).padStart(2,'0')+' / '+active.topics[i]
+ $('title').textContent=cases[i][0]
+ if(selected===0)$('question').innerHTML=cases[i][1]
+ else $('question').textContent=cases[i][1]+(selected===1?' IVA aplicable del 21 %.':'')
+ if(innerWidth>810){
+  const btn=$('list').querySelector('.active'),aside=$('list')
+  if(i===0)aside.scrollTop=0
+  else if(btn.offsetTop<aside.scrollTop||btn.offsetTop+btn.offsetHeight>aside.scrollTop+aside.clientHeight)aside.scrollTop=btn.offsetTop-aside.clientHeight/2
+ }
+ $('hint').hidden=true
+ $('hint').textContent=cases[i][2]
+ $('tip').setAttribute('aria-expanded',false)
+ $('validate').lastChild.textContent=groups().length>1?'Validar asientos':'Validar asiento'
+ $('entries').innerHTML=groups().map(([name])=>'<article><div class="bar flex"><h2>'+icon('grid')+(name||'Libro diario')+'</h2><div class="flex"><small>Euros (€)</small><button class="calcButton" title="Calculadora" aria-label="Abrir calculadora" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></svg></button></div></div><div class="row head"><span>#</span><span>Cuenta contable</span><span>Debe</span><span>Haber</span></div><div class="rows"></div><button class="link add">'+icon('plus')+'Añadir fila</button><div class="row total"><span></span><strong>Totales</strong><b data-side="Debe"></b><b data-side="Haber"></b></div><div class="flex diff"><span>Diferencia</span><strong></strong></div></article>').join('')
+ blocks().forEach((a,j)=>{
+  a.querySelector('.add').onclick=()=>add(a).focus()
+  ;(drafts[i]?.[j]||Array(groups().length>1?3:4).fill([])).forEach(v=>add(a,v))
+ })
+ update()
+ window.scrollTo(0,0)
+}
+function add(a,v=[]){
+ const r=document.createElement('div')
+ r.className='row'
+ r.innerHTML='<small></small><input list="accounts" autocomplete="off" placeholder="Código o nombre de cuenta"><input inputmode="decimal"><input inputmode="decimal"><button class="plain" title="Eliminar fila">'+icon('trash')+'</button>'
+ a.querySelector('.rows').append(r)
+ fields(r).forEach((f,i)=>f.value=v[i]||'')
+ r.querySelector('button').onclick=()=>{r.remove();if(!lines(a).length)add(a);update()}
+ update()
+ return fields(r)[0]
+}
+// Conversión a céntimos para comparar importes sin errores de redondeo.
+function cents(s){
+ s=s.trim()
+ if(!s)return 0
+ if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replaceAll('.','')
+ if(!/^\d+([.,]\d{1,2})?$/.test(s))return NaN
+ const n=Math.round(Number(s.replace(',','.'))*100)
+ return Number.isSafeInteger(n)?n:NaN
+}
+const euros=n=>(n/100).toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:2,useGrouping:'always'})
+function update(){
+ $('feedback').innerHTML=''
+ blocks().forEach(a=>{
+  const totals=[0,0]
+  lines(a).forEach((r,j)=>{
+   r.firstChild.textContent=j+1
+   fields(r).forEach((f,i)=>{
+    const side=['Cuenta','Debe','Haber'][i]
+    f.setAttribute('aria-label',side+' fila '+(j+1))
+    if(i){
+     f.placeholder='0,00'
+     totals[i-1]+=cents(f.value)
+    }
+   })
+  })
+  a.querySelectorAll('b').forEach((b,i)=>b.textContent=Number.isFinite(totals[i])?euros(totals[i]):'—')
+  const dif=a.querySelector('.diff strong'),d=totals[0]-totals[1]
+  dif.textContent=Number.isFinite(d)?(d===0&&totals[0]?'Cuadrado · ':'')+euros(Math.abs(d)):'Revisa los importes'
+  dif.style.color=d===0&&totals[0]?'var(--green)':''
+ })
+}
+// Compara por cuenta y lado, permitiendo varios apuntes en el mismo lado.
+function review(a,model){
+ const sums={},errors=[]
+ lines(a).forEach((r,j)=>{
+  const [code,debit,credit]=fields(r).map(f=>f.value.trim())
+  if(!code&&!debit&&!credit)return
+  const prefix='Fila '+(j+1)+'. '
+  const c=Object.keys(names).find(k=>[k,label(k),names[k]].some(t=>t.toLowerCase()===code.toLowerCase()))
+  const d=cents(debit),h=cents(credit)
+  if(!c)errors.push(prefix+'Selecciona una cuenta del listado.')
+  else if(!Number.isFinite(d+h)||!!d===!!h)errors.push(prefix+'Indica un importe positivo en una sola columna, con dos decimales como máximo.')
+  else if(!model[c])errors.push(prefix+'La cuenta '+label(c)+' no corresponde a esta operación.')
+  else if((d-h)*model[c]<0)errors.push(prefix+'La cuenta '+c+' debe ir en el '+(model[c]>0?'Debe':'Haber')+'.')
+  else sums[c]=(sums[c]||0)+d-h
+ })
+ for(const [c,n] of Object.entries(model)){
+  const amount=Math.round(n*100)
+  if(!sums[c])errors.push('Falta '+label(c)+' en el '+(n>0?'Debe':'Haber')+'.')
+  else if(sums[c]!==amount)errors.push('En la '+c+' has anotado '+euros(Math.abs(sums[c]))+' y corresponden '+euros(Math.abs(amount))+'.')
+ }
+ return errors
+}
+function validate(){
+ const errors=[],solutions=[]
+ groups().forEach(([name,model,why],i)=>{
+  const issues=review(blocks()[i],model)
+  if(issues.length)errors.push((name?'<b>'+name+'</b>':'')+'<ul>'+issues.map(t=>'<li>'+t+'</li>').join('')+'</ul>')
+  solutions.push('<div class="solution"><b>'+(name||'Asiento correcto')+'</b><table><tr><th>Cuenta</th><th>Debe</th><th>Haber</th></tr>'+Object.entries(model).sort((a,b)=>Math.sign(b[1])-Math.sign(a[1])).map(([c,n])=>'<tr><td>'+label(c)+'</td><td>'+(n>0?euros(n*100):'')+'</td><td>'+(n<0?euros(-n*100):'')+'</td></tr>').join('')+'</table><p>'+why+'</p></div>')
+ })
+ const ok=!errors.length
+ if(ok){done.add(current);try{localStorage[active.key]=JSON.stringify([...done])}catch{}menu()}
+ const box=$('feedback')
+ box.innerHTML='<div class="result '+(ok?'ok':'')+'"><h2>'+(ok?'¡Respuesta correcta!':'Revisa tu respuesta')+'</h2>'+errors.join('')+(ok&&done.size===cases.length?'Has completado todos los ejercicios del bloque.':'')+solutions.join('')+'</div><button id="continue" class="primary">'+(ok?'Siguiente ejercicio →':'Volver a intentarlo')+'</button>'
+ $('continue').onclick=()=>{
+  if(ok){
+   let i=(current+1)%cases.length
+   while(done.size<cases.length&&done.has(i))i=(i+1)%cases.length
+   openCase(i)
+  }else{update();$('entries').scrollIntoView()}
+ }
+ box.scrollIntoView({block:'start'})
+}
+// Calculadora de uso rápido. Opera de izquierda a derecha sin evaluar texto.
+const calc=$('calculator')
+let display='0',base=null,op='',fresh=true
+const signs={'+':'+','-':'−','*':'×','/':'÷'}
+function calculate(key){
+ const value=Number(display)
+ const format=n=>Number.isFinite(n)?String(Number(n.toPrecision(14))):'Error'
+ if(key==='C'||display==='Error'){
+  display='0';base=null;op='';fresh=true
+  if(!/^[0-9.]$/.test(key))key='C'
+ }
+ if(/^[0-9.]$/.test(key)){
+  if(fresh)display='0'
+  fresh=false
+  if(key==='.'&&!display.includes('.'))display+='.'
+  else if(key!=='.'&&display.length<15)display=display==='0'?key:display+key
+ }else if(key==='Backspace'&&!fresh){
+  display=display.slice(0,-1)||'0'
+ }else if(key==='%'){
+  display=format((op==='+'||op==='-'?base:1)*value/100)
+  fresh=false
+ }else if(key in signs||key==='='){
+  if(op&&!fresh){
+   display=format(op==='+'?base+value:op==='-'?base-value:op==='*'?base*value:base/value)
+  }
+  op=key==='='||display==='Error'?'':key
+  base=op?Number(display):null
+  fresh=true
+ }
+ $('pending').textContent=op?String(base).replace('.',',')+' '+signs[op]:''
+ $('result').textContent=display.replace('.',',')
+}
+for(const key of ['C','Backspace','%','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','=']){
+ const b=document.createElement('button')
+ b.textContent=signs[key]||({Backspace:'⌫','.':','})[key]||key
+ if(key==='Backspace')b.setAttribute('aria-label','Borrar cifra')
+ if(key==='=')b.className='primary'
+ if(key==='0')b.style.gridColumn='span 2'
+ b.onclick=()=>calculate(key)
+ $('keys').append(b)
+}
+calc.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ const k=({Enter:'=',',':'.',Delete:'C',c:'C'})[e.key]||e.key
+ if(/^[0-9.+*/%=-]$/.test(k)||k==='Backspace'||k==='C'){
+  e.preventDefault()
+  calculate(k)
+ }
+}
+$('entries').addEventListener('click',e=>{
+ if(e.target.closest('.calcButton'))calc.showModal()
+})
+$('entries').oninput=update
+$('clear').onclick=()=>{$('entries').innerHTML='';delete drafts[current];openCase(current)}
+$('validate').onclick=validate
+$('tip').onclick=()=>{$('hint').hidden=!$('hint').hidden;$('tip').setAttribute('aria-expanded',!$('hint').hidden);if(!$('hint').hidden)$('hint').scrollIntoView({block:'nearest'})}
+$('guide').onclick=()=>$('help').showModal()
+$('mobile').onclick=()=>{
+ const open=document.querySelector('aside').classList.toggle('open')
+ $('mobile').setAttribute('aria-expanded',open)
+ $('mobile').textContent=open?'Cerrar lista ▴':'Ver lista ▾'
+}
+// Recupera solo los bloques válidos, sin perder el progreso de la primera versión.
+let initial=0
+try{
+ for(const k of Object.keys(localStorage).filter(k=>k.startsWith('diario.custom.')&&k.endsWith('.data'))){
+  try{library.push(parseBlock(JSON.parse(localStorage[k]),k.slice(0,-5)))}catch{}
+ }
+ initial=Math.max(0,library.findIndex(b=>b.key===localStorage.diarioSelected))
+}catch{}
+refreshPicker()
+switchBlock(initial)
+</script></body></html>
