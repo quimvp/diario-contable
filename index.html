@@ -101,6 +101,11 @@ button:disabled{opacity:.55;cursor:default}
 .guideBody li::marker{font-weight:bold;color:var(--green)}
 .example{background:#e4f5f0;padding:13px;border-radius:10px}
 @media(max-width:390px){#guide svg{display:none}nav{gap:4px;padding-inline:8px}#guide{padding:6px 4px}}
+/* Pausa manual junto al tiempo de práctica. */
+#pauseClock{padding:6px 10px;color:var(--green);font-size:13px}
+#breakDialog{text-align:center;width:375px}
+#breakDialog::backdrop{background:#142d4580;backdrop-filter:blur(7px)}
+#breakTime{display:block;color:var(--green);font-size:38px;font-variant-numeric:tabular-nums;margin:10px 0}
 </style>
 <body>
 <header><nav><div class="brand"><button id="brandMenu" aria-label="Menú de ayuda" title="Menú de ayuda" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
@@ -117,7 +122,13 @@ button:disabled{opacity:.55;cursor:default}
 <path d="M14 78l50-22 52 21v49l-50 22-52-22z" fill="#ffda91"/><path d="M66 100l50-23v49l-50 22z" fill="#eaa95b"/><path d="M14 78l52 22m-32-31 52 22v18l12-5V85L46 64z" fill="#fff0c8"/><path d="M25 111l14 6m-14 0 8 4"/>
 <circle cx="155" cy="119" r="25" fill="#008975"/><path d="M144 119l8 8 15-17" stroke="white" stroke-width="5" fill="none"/>
 <path d="M42 25v14m-7-7h14m132 40v10m-5-5h10" stroke="#008975"/></g></svg></div>
-<div class="session"><span>Tiempo <b id="elapsed"></b></span><span>Intentos <b id="attempts"></b></span><span>Pista · <b id="hintUsed"></b></span><button id="repeat" hidden>Practicar de nuevo</button></div>
+<div class="session"><span>Tiempo <b id="elapsed"></b></span><button id="pauseClock" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor"><rect x="2" y="1" width="4" height="12" rx="1"/><rect x="8" y="1" width="4" height="12" rx="1"/></svg>Pausar</button><span>Intentos <b id="attempts"></b></span><span>Pista · <b id="hintUsed"></b></span><button id="repeat" hidden>Practicar de nuevo</button></div>
+<dialog id="breakDialog" aria-labelledby="breakTitle" aria-describedby="breakNote">
+ <h2 id="breakTitle">Ejercicio en pausa</h2>
+ <strong id="breakTime"></strong>
+ <p id="breakNote">Este descanso no afecta a tu puntuación. Tus apuntes seguirán aquí cuando vuelvas.</p>
+ <button class="primary" id="resumeClock" autofocus>▶ Reanudar</button>
+</dialog>
 <small id="statusSave" hidden>No se ha podido guardar el progreso en el navegador.</small>
 <div id="hint" hidden></div><div id="entries"></div>
 <div class="actions"><button id="clear" class="plain" data-icon="reset">Limpiar</button><button id="tip" data-icon="bulb">Pista</button><button id="validate" class="primary" data-icon="check">Validar asiento</button></div>
@@ -146,7 +157,8 @@ button:disabled{opacity:.55;cursor:default}
  <li><b>Pista.</b> Consultarla resta 10 puntos una sola vez por ejercicio, aunque vuelvas a abrirla.</li>
  <li><b>Tiempo.</b> Dispones de 3 minutos por asiento sin descuento. Cada minuto completo adicional resta 2 puntos, hasta un máximo de 10.</li>
  </ul>
- <p>El reloj comienza al abrir el ejercicio. Se pausa al cambiar de pestaña o ejercicio y al consultar la ayuda o los resultados. «Limpiar» borra la respuesta y conserva el tiempo, los intentos y el uso de la pista.</p>
+ <p>El reloj comienza al abrir el ejercicio. Para descansar, pulsa <b>«Pausar»</b> junto al tiempo. El ejercicio queda bloqueado hasta que pulses <b>«Reanudar»</b>. Conservas los apuntes y el descanso no cuenta para la nota.</p>
+ <p>El reloj también se pausa al cambiar de pestaña o ejercicio y al consultar la ayuda o los resultados. «Limpiar» borra la respuesta y conserva el tiempo, los intentos y el uso de la pista.</p>
  <p><b>Nota de cada respuesta.</b> Multiplicamos el máximo disponible por la proporción de apuntes correctos y redondeamos al entero más cercano. Los apuntes incorrectos o sobrantes pueden aumentar el total evaluado. Solo completas el ejercicio cuando todo es correcto.</p>
  <p class="example">Si aciertas al segundo intento con una pista y dentro del tiempo previsto, consigues <b>100 − 10 − 10 = 80 puntos</b>.</p>
  <p><b>Nota final del bloque.</b> En «Ver resultados» verás la media redondeada de tus mejores notas en los ejercicios resueltos correctamente. Los pendientes y los completados sin nota no entran en la media. Si repites un ejercicio, conservas tu mejor resultado.</p>
@@ -244,6 +256,8 @@ function switchBlock(index){
   try{state=JSON.parse(localStorage.getItem(active.key+'.scores'))}catch{}
   active.practice=state?.practice||{}
   active.drafts=state?.drafts||{}
+  // Al recargar, vuelve al ejercicio interrumpido si se guardó una pausa manual.
+  if(Number.isInteger(state?.pausedAt)&&cases[state.pausedAt])active.last=state.pausedAt
  }
  drafts=active.drafts
  if(!active.done){
@@ -346,17 +360,37 @@ function checkpoint(){
  if(since!==null){const now=performance.now();t.ms+=now-since;since=now}
 }
 function persist(){
- try{localStorage.setItem(active.key+'.scores',JSON.stringify({practice:active.practice,drafts}))}
+ try{localStorage.setItem(active.key+'.scores',JSON.stringify({practice:active.practice,drafts,pausedAt:timing().paused?current:null}))}
  catch{$('statusSave').hidden=false}
 }
 function pause(){
  checkpoint();since=null;saveDraft();persist()
 }
 function resume(){
- if(!document.hidden&&!$('summary').open&&!$('help').open&&!timing().finished&&since===null)since=performance.now()
+ if(!document.hidden&&!$('summary').open&&!$('help').open&&!timing().paused&&!timing().finished&&since===null)since=performance.now()
+}
+// La pausa manual prevalece sobre la reanudación automática al volver a la pestaña.
+function showBreak(){
+ $('breakTime').textContent=duration(timing().ms)
+ $('elapsed').textContent=$('breakTime').textContent
+ $('breakDialog').showModal()
+}
+$('pauseClock').onclick=()=>{
+ if(timing().finished)return
+ timing().paused=true
+ pause()
+ showBreak()
+}
+$('breakDialog').oncancel=e=>e.preventDefault()
+$('resumeClock').onclick=()=>{
+ $('breakDialog').close()
+ timing().paused=false
+ persist()
+ resume()
 }
 function indicators(){
  const t=timing()
+ $('pauseClock').hidden=!!t.finished
  $('elapsed').textContent=duration(t.ms)
  $('attempts').textContent=t.tries
  $('hintUsed').textContent=t.hint?'Usada':'Sin usar'
@@ -458,6 +492,7 @@ function openCase(i){
  resume()
  persist()
  if(timing().finished)validate(true)
+ else if(timing().paused)showBreak()
  window.scrollTo(0,0)
 }
 function add(a,v=[]){
