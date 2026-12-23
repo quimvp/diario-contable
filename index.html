@@ -106,9 +106,48 @@ button:disabled{opacity:.55;cursor:default}
 #breakDialog{text-align:center;width:375px}
 #breakDialog::backdrop{background:#142d4580;backdrop-filter:blur(7px)}
 #breakTime{display:block;color:var(--green);font-size:38px;font-variant-numeric:tabular-nums;margin:10px 0}
+/* Paleta de la interfaz y muestras de los colores editables */
+#helpMenu button{width:205px}
+#palette{width:490px;padding:21px;max-height:92dvh}
+#colorList label{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+#colorList input{padding:1px;width:46px;height:36px;flex:none;cursor:pointer}
+#colorList code{margin-left:auto;font-size:13px;color:#526677}
+#palette .actions{margin-top:16px;align-items:center}
+#palette .actions button{padding:9px}
+#samples{margin-top:15px;background:var(--page);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;font-size:13px}
+#samples span{padding:5px;border-radius:6px}
+#samples .track{grid-column:1/-1}
+#samples .track div{width:70%;height:100%;background:var(--progress)}
+body{background:var(--page)}
+.customPage .session,.customPage .session b,.customPage #statusSave{color:var(--page-ink)}
+.customPage #clear{background:white}
+.active .num,.done,.primary,#samples .sampleAction{background:var(--accent);color:var(--accent-ink);border-color:#192f4526}
+.primary:hover{background:var(--accent);box-shadow:0 0 0 2px var(--green)}
+#brandMenu rect{fill:var(--accent)}
+#brandMenu path{stroke:var(--accent-ink)}
+#brandMenu::after,.dial strong{color:var(--green)}
+.hero{background:var(--prompt)}
+.customPrompt .hero,.customPrompt .hero p,.customPrompt .hero .tag,.samplePrompt{color:var(--prompt-ink);background:var(--prompt)}
+#fill,.mark .track div{background:var(--progress)}
+.dial{background:conic-gradient(var(--progress) var(--pct),#e3eeed 0)}
+#hint,.result,.sampleWarning{background:var(--warning);color:var(--warning-ink)}
+.result.ok,.sampleSuccess{background:var(--success);color:var(--success-ink)}
+@media(max-width:440px){#palette{padding:14px}#palette .actions{gap:4px}#palette .actions button{font-size:12px;padding:8px 6px}}
 </style>
 <body>
-<header><nav><div class="brand"><button id="brandMenu" aria-label="Menú de ayuda" title="Menú de ayuda" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
+<header><nav><div class="brand"><button id="brandMenu" aria-label="Menú principal" title="Menú principal" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button><button id="paletteItem" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20c4 0-2-6 3-6h3c7 0 5-14-6-14Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></svg>Paleta de colores</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
+<!-- Vista previa local. Cancelar o pulsar Escape conserva la paleta anterior. -->
+<dialog id="palette" aria-labelledby="paletteTitle">
+ <div class="flex"><h2 id="paletteTitle">Paleta de colores</h2><button class="plain" aria-label="Cerrar sin guardar" onclick="$('palette').close()">✕</button></div>
+ <p>Toca una muestra para cambiar su color. Los cambios se guardan en este navegador.</p>
+ <div id="colorList"></div>
+ <div id="samples" aria-label="Vista previa">
+  <span class="samplePrompt">Enunciado</span><span class="sampleAction">Validar asiento</span>
+  <span class="sampleWarning">Pista</span><span class="sampleSuccess">¡Correcto!</span>
+  <div class="track"><div></div></div>
+ </div>
+ <div class="actions"><button id="restoreColors" class="link">Restablecer</button><button onclick="$('palette').close()">Cancelar</button><button id="saveColors" class="primary">Guardar</button></div>
+</dialog>
 <main>
 <aside><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div><button id="showSummary" class="link">Ver resultados</button></div><div id="list"></div></aside>
 <section>
@@ -142,6 +181,7 @@ button:disabled{opacity:.55;cursor:default}
  <h3>1. Objetivo de la web</h3>
  <p>Practica cómo registrar las operaciones de una empresa en el libro diario según el Plan General Contable (PGC). Aprenderás a elegir las cuentas, decidir qué va en el Debe y en el Haber y comprobar que el asiento cuadra.</p>
  <p>Cada corrección explica la solución para que puedas entender tus errores y mejorar a tu ritmo. El progreso se guarda por bloque en este navegador si el almacenamiento está disponible.</p>
+ <p>En el menú superior izquierdo, abre «Paleta de colores» y pulsa una muestra para personalizarla. «Guardar» conserva la selección en este navegador. Para recuperar los colores originales, pulsa «Restablecer» y después «Guardar». El tiempo se detiene mientras editas la paleta.</p>
  <h3>2. Cómo responder a cada ejercicio</h3>
  <ol>
  <li><b>Elige un bloque y un ejercicio.</b> En el móvil, pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar otros ejercicios en JSON.</li>
@@ -367,7 +407,7 @@ function pause(){
  checkpoint();since=null;saveDraft();persist()
 }
 function resume(){
- if(!document.hidden&&!$('summary').open&&!$('help').open&&!timing().paused&&!timing().finished&&since===null)since=performance.now()
+ if(!document.hidden&&!$('summary').open&&!$('help').open&&!$('palette').open&&!timing().paused&&!timing().finished&&since===null)since=performance.now()
 }
 // La pausa manual prevalece sobre la reanudación automática al volver a la pestaña.
 function showBreak(){
@@ -654,6 +694,76 @@ $('clear').onclick=()=>{if(timing().finished)return $('repeat').click();$('entri
 $('validate').onclick=()=>validate()
 $('tip').onclick=()=>{if(!timing().finished){timing().hint=true;checkpoint();persist();indicators()}$('hint').hidden=!$('hint').hidden;$('tip').setAttribute('aria-expanded',!$('hint').hidden);if(!$('hint').hidden)$('hint').scrollIntoView({block:'nearest'})}
 // Ambos accesos abren la misma guía y detienen el reloj de práctica.
+// Preferencias locales independientes de los ejercicios y sus puntuaciones.
+const swatches={
+ accent:['Botones y logotipo','#007967'],
+ page:['Fondo de la página','#f6f8fa'],
+ prompt:['Enunciado','#e4f5f0'],
+ progress:['Progreso','#039984'],
+ warning:['Pistas y correcciones','#fff6dd'],
+ success:['Respuesta correcta','#def6ec']
+}
+const defaults=Object.fromEntries(Object.entries(swatches).map(([k,v])=>[k,v[1]]))
+const colorKey='diario.palette.v1'
+function readColors(){
+ const colors={...defaults}
+ try{
+  const saved=JSON.parse(localStorage.getItem(colorKey))
+  for(const key of Object.keys(colors))if(/^#[0-9a-f]{6}$/i.test(saved?.[key]))colors[key]=saved[key]
+ }catch{}
+ return colors
+}
+// Selecciona tinta legible según la luminancia del fondo elegido.
+function lightness(hex){
+ const rgb=hex.slice(1).match(/../g).map(pair=>{
+  const v=parseInt(pair,16)/255
+  return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4
+ })
+ return rgb[0]*0.2126+rgb[1]*0.7152+rgb[2]*0.0722
+}
+function applyColors(colors){
+ const set=(name,value)=>document.body.style.setProperty('--'+name,value)
+ for(const [key,value] of Object.entries(colors)){
+  set(key,value)
+  set(key+'-ink',lightness(value)>0.179?'#000000':'#ffffff')
+ }
+ set('green',lightness(colors.accent)<0.15?colors.accent:'#192f45')
+ document.body.classList.toggle('customPage',colors.page!==defaults.page)
+ document.body.classList.toggle('customPrompt',colors.prompt!==defaults.prompt)
+}
+let savedColors=readColors(),previewColors
+applyColors(savedColors)
+function preview(colors){
+ previewColors={...colors}
+ for(const key of Object.keys(colors)){
+  $('color-'+key).value=colors[key]
+  $('value-'+key).textContent=colors[key].toUpperCase()
+ }
+ applyColors(colors)
+}
+for(const [key,[name]] of Object.entries(swatches)){
+ const row=document.createElement('label')
+ row.innerHTML='<input type="color" id="color-'+key+'" aria-label="'+name+'"><span>'+name+'</span><code id="value-'+key+'"></code>'
+ row.querySelector('input').oninput=e=>preview({...previewColors,[key]:e.target.value})
+ $('colorList').append(row)
+}
+$('paletteItem').onclick=()=>{
+ $('brandMenu').focus()
+ toggleHelpMenu(false)
+ pause()
+ preview(savedColors)
+ $('palette').showModal()
+ $('palette').scrollTop=0
+}
+$('restoreColors').onclick=()=>preview(defaults)
+$('saveColors').onclick=()=>{
+ savedColors={...previewColors}
+ try{localStorage.setItem(colorKey,JSON.stringify(savedColors))}
+ catch{alert('Los colores se aplicarán solo durante esta sesión. El navegador no ha permitido guardarlos.')}
+ $('palette').close()
+}
+$('palette').onclose=()=>{applyColors(savedColors);resume()}
+
 function toggleHelpMenu(open){
  $('helpMenu').hidden=!open
  $('brandMenu').setAttribute('aria-expanded',String(open))
