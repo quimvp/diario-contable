@@ -60,11 +60,36 @@ aside,section,dialog{overflow-wrap:anywhere}
 #result{font-size:24px}
 .calcButton{padding:8px;flex:none}
 @media(max-width:570px){.bar small{display:none}}
+/* Indicadores de práctica y resumen de resultados */
+#summary{width:640px;max-width:95vw;padding:16px}
+#summary form{text-align:right}
+#showSummary{padding:9px 0 0;font-weight:600;justify-content:center}
+.session,.metrics,.recap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.session{margin:14px 0 -7px;font-size:13px;color:#516779;font-variant-numeric:tabular-nums}
+.session b{color:#17394b}
+#repeat{margin-left:auto;padding:6px 10px}
+button:disabled{opacity:.55;cursor:default}
+.board,.recap{background:white;border-radius:12px;color:#19354b;padding:18px}
+.recap{margin:12px 0;gap:20px}
+.recap>div:last-child{flex:1;min-width:175px}
+.metrics{gap:7px;margin:10px 0}
+.metrics b{background:#edf5f6;padding:4px 8px;border-radius:6px;font-size:13px}
+.dial{width:108px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#008571 var(--pct),#e3eeed 0)}
+.dial div{width:88px;height:88px;border-radius:50%;background:white;display:grid;align-content:center;text-align:center}
+.dial strong{font-size:30px;line-height:1.1;color:#007967}
+.board .recap{background:#f1f8f6}
+.board p{margin:6px 0 13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-size:13px}
+.stats strong{display:block;font-size:21px}
+.mark{display:grid;grid-template-columns:1.6fr 1fr 32px;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.mark b{text-align:right;color:var(--green)}
+.mark .track div{background:#00947d;height:100%}
+@media(max-width:570px){.board,.recap{padding:12px}.recap{justify-content:center}.session{gap:8px}.metrics b{font-size:12px}.recap>div:last-child{min-width:100%}#summary{padding:8px}}
 </style>
 <body>
 <header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
 <main>
-<aside><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div></div><div id="list"></div></aside>
+<aside><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div><button id="showSummary" class="link">Ver resultados</button></div><div id="list"></div></aside>
 <section>
 <div class="hero"><div style="flex:1"><div class="tag" id="tag"></div><h1 id="title"></h1><p id="question"></p></div>
 <!-- Ilustración vectorial de una factura y mercancías -->
@@ -76,11 +101,14 @@ aside,section,dialog{overflow-wrap:anywhere}
 <path d="M14 78l50-22 52 21v49l-50 22-52-22z" fill="#ffda91"/><path d="M66 100l50-23v49l-50 22z" fill="#eaa95b"/><path d="M14 78l52 22m-32-31 52 22v18l12-5V85L46 64z" fill="#fff0c8"/><path d="M25 111l14 6m-14 0 8 4"/>
 <circle cx="155" cy="119" r="25" fill="#008975"/><path d="M144 119l8 8 15-17" stroke="white" stroke-width="5" fill="none"/>
 <path d="M42 25v14m-7-7h14m132 40v10m-5-5h10" stroke="#008975"/></g></svg></div>
+<div class="session"><span>Tiempo <b id="elapsed"></b></span><span>Intentos <b id="attempts"></b></span><span>Pista · <b id="hintUsed"></b></span><button id="repeat" hidden>Practicar de nuevo</button></div>
+<small id="statusSave" hidden>No se ha podido guardar el progreso en el navegador.</small>
 <div id="hint" hidden></div><div id="entries"></div>
 <div class="actions"><button id="clear" class="plain" data-icon="reset">Limpiar</button><button id="tip" data-icon="bulb">Pista</button><button id="validate" class="primary" data-icon="check">Validar asiento</button></div>
 <div id="feedback" aria-live="polite"></div>
 </section></main>
-<dialog id="help"><h2>Cómo practicar</h2><p>Selecciona un bloque y elige un ejercicio de su lista. En móvil pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar ejercicios en JSON. Cada bloque conserva su progreso por separado en este navegador.</p><p>Lee el enunciado. Cada fila representa un apunte. Busca la cuenta por código o nombre y selecciónala de la lista de cuentas del PGC incluidas en la práctica.</p><p>Escribe un importe positivo en el Debe o en el Haber de cada fila. Usa la coma para los céntimos. Puedes dejar filas vacías y añadir otras.</p><p>Pulsa el icono de calculadora de la barra del asiento. Usa las teclas o el ratón. Para calcular el IVA, escribe 200 × 21 % =. Las operaciones se realizan en orden. C reinicia y Esc cierra sin borrar el resultado.</p><p>Comprueba la diferencia y pulsa «Validar asiento». La corrección revisa las cuentas y los importes, en cualquier orden. Puedes consultar la solución y volver a intentarlo.</p><p>El progreso se guarda en este navegador cuando el almacenamiento está disponible. Limpiar borra solo la respuesta del ejercicio actual.</p><form method="dialog"><button class="primary">Entendido</button></form></dialog>
+<dialog id="summary" aria-label="Resultados del bloque"><form method="dialog"><button>Cerrar</button></form><div id="overview"></div></dialog>
+<dialog id="help"><h2>Cómo practicar</h2><p>Selecciona un bloque y elige un ejercicio de su lista. En móvil pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar ejercicios en JSON. Cada bloque conserva su progreso por separado en este navegador.</p><p>Lee el enunciado. Cada fila representa un apunte. Busca la cuenta por código o nombre y selecciónala de la lista de cuentas del PGC incluidas en la práctica.</p><p>Escribe un importe positivo en el Debe o en el Haber de cada fila. Usa la coma para los céntimos. Puedes dejar filas vacías y añadir otras.</p><p>Pulsa el icono de calculadora de la barra del asiento. Usa las teclas o el ratón. Para calcular el IVA, escribe 200 × 21 % =. Las operaciones se realizan en orden. C reinicia y Esc cierra sin borrar el resultado.</p><p>Comprueba la diferencia y pulsa «Validar asiento». La corrección revisa las cuentas y los importes, en cualquier orden. Puedes consultar la solución y volver a intentarlo.</p><h2>Cómo se puntúa</h2><p>Cada ejercicio vale 100 puntos. Cada validación después de la primera resta 10 puntos, hasta 30. Consultar la pista resta 10 una sola vez. Dispones de tres minutos por asiento. Cada minuto completo adicional resta 2 puntos, hasta 10.</p><p>El reloj empieza al abrir el ejercicio y se pausa al cambiar de pestaña o ejercicio, consultar esta guía o ver resultados. Limpiar conserva el tiempo y los intentos.</p><p>La nota es el máximo restante multiplicado por la proporción de apuntes correctos, redondeada al entero más cercano. Las filas inválidas o sobrantes aumentan el total evaluado. Tras acertar, puedes practicar de nuevo. El resumen usa tu mejor intento completo por ejercicio. Los completados antes de esta actualización aparecen con ✓ hasta que vuelvas a resolverlos.</p><p>El progreso se guarda en este navegador cuando el almacenamiento está disponible. Limpiar borra solo la respuesta del ejercicio actual.</p><form method="dialog"><button class="primary">Entendido</button></form></dialog>
 <dialog id="calculator" aria-labelledby="calcTitle">
 <div class="flex"><h2 id="calcTitle">Calculadora</h2><button class="plain" aria-label="Cerrar calculadora" onclick="calc.close()">✕</button></div>
 <div id="screen"><small id="pending"></small><output id="result">0</output></div><div id="keys"></div>
@@ -160,13 +188,19 @@ let active,cases,current=0,done,drafts,selected
 function switchBlock(index){
  if(active){
   active.last=current
-  saveDraft()
+  pause()
   $('entries').replaceChildren()
  }
  selected=index
  active=library[index]
  cases=active.items
- drafts=active.drafts??={}
+ if(!active.practice){
+  let state
+  try{state=JSON.parse(localStorage.getItem(active.key+'.scores'))}catch{}
+  active.practice=state?.practice||{}
+  active.drafts=state?.drafts||{}
+ }
+ drafts=active.drafts
  if(!active.done){
   let saved=[]
   try{saved=JSON.parse(localStorage.getItem(active.key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<cases.length)}catch{}
@@ -258,6 +292,88 @@ $('template').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 const groups=()=>cases[current].slice(3)
+// Seguimiento por bloque. El reloj corre únicamente durante la práctica visible.
+let since=null
+const timing=()=>active.practice[current]??={ms:0,tries:0,hint:false}
+const duration=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')
+function checkpoint(){
+ const t=timing()
+ if(since!==null){const now=performance.now();t.ms+=now-since;since=now}
+}
+function persist(){
+ try{localStorage.setItem(active.key+'.scores',JSON.stringify({practice:active.practice,drafts}))}
+ catch{$('statusSave').hidden=false}
+}
+function pause(){
+ checkpoint();since=null;saveDraft();persist()
+}
+function resume(){
+ if(!document.hidden&&!$('summary').open&&!$('help').open&&!timing().finished&&since===null)since=performance.now()
+}
+function indicators(){
+ const t=timing()
+ $('elapsed').textContent=duration(t.ms)
+ $('attempts').textContent=t.tries
+ $('hintUsed').textContent=t.hint?'Usada':'Sin usar'
+ $('repeat').hidden=!t.finished
+ $('clear').hidden=!!t.finished
+ $('tip').hidden=!!t.finished
+ $('validate').disabled=!!t.finished||!!$('feedback').children.length
+ $('tip').title=t.hint||t.finished?'Consultar pista':'Consultar pista (−10 puntos)'
+}
+setInterval(()=>{
+ if(since===null)return
+ checkpoint()
+ $('elapsed').textContent=duration(timing().ms)
+},1000)
+window.addEventListener('pagehide',pause)
+window.addEventListener('pageshow',resume)
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume())
+for(const id of ['help','summary'])$(id).addEventListener('close',resume)
+// Las penalizaciones se limitan para premiar que se complete la práctica.
+function grade(t,right,total,extra){
+ const retries=Math.min(30,(t.tries-1)*10)
+ const hint=t.hint?10:0
+ const time=Math.min(10,2*Math.max(0,Math.floor(t.ms/60000)-3*groups().length))
+ const ceiling=100-retries-hint-time
+ const points=Math.round(ceiling*right/(total+extra))
+ return {points,retries,hint,time,ceiling}
+}
+function meter(points,label){
+ return '<div class="dial" style="--pct:'+points+'%"><div><strong>'+points+'</strong><small>'+label+'</small></div></div>'
+}
+function report(t,right,total,extra,ok){
+ const {points,retries,hint,time,ceiling}=grade(t,right,total,extra)
+ let note=right?'Has registrado bien '+right+' de '+total+' apuntes. Sigue practicando con las cuentas que faltan por ajustar.':'Empieza por identificar la cuenta que aumenta y comprueba su importe. ¡Inténtalo de nuevo!'
+ if(ok){
+  note=t.tries===1?'¡A la primera! Has colocado cada importe en la columna correcta.':'¡Lo has conseguido! Has corregido los errores y cuadrado '+(groups().length===1?'el asiento.':'todos los asientos.')
+  note+=(t.hint?' Has sabido aplicar la pista.':' Lo has resuelto sin pistas.')+' ¡Sigue practicando!'
+  t.finished=true
+  if(!t.best||points>t.best.points)t.best={points,tries:t.tries,ms:t.ms,hint:t.hint}
+ }
+ return '<div class="recap">'+meter(points,'de 100')+'<div><h2>'+(ok?'¡Respuesta correcta!':'Revisa tu respuesta')+'</h2><p>'+note+'</p><div class="metrics"><b>Intentos '+t.tries+'</b><b>Tiempo '+duration(t.ms)+'</b><b>Pista '+(t.hint?'sí':'no')+'</b></div><small>'+right+' de '+(total+extra)+' apuntes correctos · Máximo '+ceiling+' puntos (−'+retries+' por reintentos, −'+hint+' por pista, −'+time+' por tiempo)</small></div></div>'
+}
+// Panel del bloque. Los ejercicios antiguos sin nota se excluyen de la media.
+function dashboard(){
+ const best=cases.map((_,i)=>active.practice[i]?.best)
+ const scored=best.filter(Boolean)
+ const mean=scored.length?Math.round(scored.reduce((s,b)=>s+b.points,0)/scored.length):0
+ const first=scored.filter(b=>b.tries===1).length
+ const solo=scored.filter(b=>!b.hint).length
+ const strongest=best.findIndex(b=>b&&b.points===Math.max(...scored.map(v=>v.points)))
+ const message=strongest<0?'Resuelve un ejercicio para ver tu primera puntuación.':
+ 'Tu mejor resultado está en «'+escapeHtml(cases[strongest][0])+'» con '+best[strongest].points+' puntos. '+(solo?'Has resuelto '+solo+' sin pistas. ':'Has sabido aprovechar las pistas para cuadrar los asientos. ')+ '¡Sigue practicando!'
+ return '<div class="board"><h2>'+(done.size===cases.length?'¡Bloque completado!':'Resumen del bloque')+'</h2><p>'+escapeHtml(active.nombre)+'</p><div class="recap">'+(scored.length?meter(mean,'media'):'')+'<div class="stats"><div><strong>'+done.size+'/'+cases.length+'</strong>Completados</div><div><strong>'+first+'</strong>A la primera</div><div><strong>'+solo+'</strong>Sin pistas</div><div><strong>'+duration(scored.reduce((s,b)=>s+b.ms,0))+'</strong>Tiempo total</div></div></div><p>'+message+'</p><small>Mejor resultado de cada ejercicio · '+scored.length+' con nota</small>'+
+ cases.map(([title],i)=>'<div class="mark"><span>'+escapeHtml(title)+'</span><div class="track"><div style="width:'+(best[i]?.points||0)+'%"></div></div><b>'+(best[i]?.points??(done.has(i)?'✓':'—'))+'</b></div>').join('')+'</div>'
+}
+$('showSummary').onclick=()=>{pause();$('overview').innerHTML=dashboard();$('summary').showModal()}
+$('repeat').onclick=()=>{
+ const best=timing().best
+ active.practice[current]={ms:0,tries:0,hint:false,best}
+ $('entries').replaceChildren()
+ delete drafts[current]
+ openCase(current)
+}
 function menu(){
  $('count').textContent=done.size+' de '+cases.length+' completados'
  $('fill').style.width=$('percent').textContent=Math.round(done.size/cases.length*100)+'%'
@@ -270,7 +386,7 @@ function saveDraft(){
  if(blocks().length)drafts[current]=blocks().map(a=>lines(a).map(r=>fields(r).map(f=>f.value)))
 }
 function openCase(i){
- saveDraft()
+ if(blocks().length)pause()
  current=i
  if($('mobile').getAttribute('aria-expanded')==='true')$('mobile').click()
  menu()
@@ -293,6 +409,10 @@ function openCase(i){
   ;(drafts[i]?.[j]||Array(groups().length>1?3:4).fill([])).forEach(v=>add(a,v))
  })
  update()
+ indicators()
+ resume()
+ persist()
+ if(timing().finished)validate(true)
  window.scrollTo(0,0)
 }
 function add(a,v=[]){
@@ -317,6 +437,7 @@ function cents(s){
 const euros=n=>(n/100).toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:2,useGrouping:'always'})
 function update(){
  $('feedback').innerHTML=''
+ $('validate').disabled=false
  blocks().forEach(a=>{
   const totals=[0,0]
   lines(a).forEach((r,j)=>{
@@ -337,7 +458,7 @@ function update(){
  })
 }
 // Compara por cuenta y lado, permitiendo varios apuntes en el mismo lado.
-function review(a,model){
+function review(a,model,counts){
  const sums={},errors=[]
  lines(a).forEach((r,j)=>{
   const [code,debit,credit]=fields(r).map(f=>f.value.trim())
@@ -351,32 +472,50 @@ function review(a,model){
   else if((d-h)*model[c]<0)errors.push(prefix+'La cuenta '+c+' debe ir en el '+(model[c]>0?'Debe':'Haber')+'.')
   else sums[c]=(sums[c]||0)+d-h
  })
+ counts.extra+=errors.length
  for(const [c,n] of Object.entries(model)){
+  counts.total++
+  if(sums[c]===Math.round(n*100))counts.right++
   const amount=Math.round(n*100)
   if(!sums[c])errors.push('Falta '+label(c)+' en el '+(n>0?'Debe':'Haber')+'.')
   else if(sums[c]!==amount)errors.push('En la '+c+' has anotado '+euros(Math.abs(sums[c]))+' y corresponden '+euros(Math.abs(amount))+'.')
  }
  return errors
 }
-function validate(){
+function validate(restoring=false){
+ const t=timing()
+ if(!restoring&&($('validate').disabled||t.finished))return
+ const counts={right:0,total:0,extra:0}
  const errors=[],solutions=[]
  groups().forEach(([name,model,why],i)=>{
-  const issues=review(blocks()[i],model)
+  const issues=review(blocks()[i],model,counts)
   if(issues.length)errors.push((name?'<b>'+name+'</b>':'')+'<ul>'+issues.map(t=>'<li>'+t+'</li>').join('')+'</ul>')
   solutions.push('<div class="solution"><b>'+(name||'Asiento correcto')+'</b><table><tr><th>Cuenta</th><th>Debe</th><th>Haber</th></tr>'+Object.entries(model).sort((a,b)=>Math.sign(b[1])-Math.sign(a[1])).map(([c,n])=>'<tr><td>'+label(c)+'</td><td>'+(n>0?euros(n*100):'')+'</td><td>'+(n<0?euros(-n*100):'')+'</td></tr>').join('')+'</table><p>'+why+'</p></div>')
  })
  const ok=!errors.length
+ checkpoint()
+ if(!restoring)t.tries++
+ const card=report(t,counts.right,counts.total,counts.extra,ok)
+ if(ok){
+  since=null
+  $('entries').querySelectorAll('input,button:not(.calcButton)').forEach(el=>el.disabled=true)
+ }
+ indicators()
+ $('validate').disabled=true
+ saveDraft()
+ persist()
  if(ok){done.add(current);try{localStorage[active.key]=JSON.stringify([...done])}catch{}menu()}
  const box=$('feedback')
- box.innerHTML='<div class="result '+(ok?'ok':'')+'"><h2>'+(ok?'¡Respuesta correcta!':'Revisa tu respuesta')+'</h2>'+errors.join('')+(ok&&done.size===cases.length?'Has completado todos los ejercicios del bloque.':'')+solutions.join('')+'</div><button id="continue" class="primary">'+(ok?'Siguiente ejercicio →':'Volver a intentarlo')+'</button>'
+ box.innerHTML='<div class="result '+(ok?'ok':'')+'">'+card+errors.join('')+(ok&&done.size===cases.length?dashboard():'')+solutions.join('')+'</div><button id="continue" class="primary">'+(ok?(done.size===cases.length?'Ver resultados':'Siguiente ejercicio →'):'Volver a intentarlo')+'</button>'
  $('continue').onclick=()=>{
   if(ok){
+   if(done.size===cases.length){$('showSummary').click();return}
    let i=(current+1)%cases.length
    while(done.size<cases.length&&done.has(i))i=(i+1)%cases.length
    openCase(i)
   }else{update();$('entries').scrollIntoView()}
  }
- box.scrollIntoView({block:'start'})
+ if(!restoring)box.scrollIntoView({block:'start'})
 }
 // Calculadora de uso rápido. Opera de izquierda a derecha sin evaluar texto.
 const calc=$('calculator')
@@ -431,10 +570,10 @@ $('entries').addEventListener('click',e=>{
  if(e.target.closest('.calcButton'))calc.showModal()
 })
 $('entries').oninput=update
-$('clear').onclick=()=>{$('entries').innerHTML='';delete drafts[current];openCase(current)}
-$('validate').onclick=validate
-$('tip').onclick=()=>{$('hint').hidden=!$('hint').hidden;$('tip').setAttribute('aria-expanded',!$('hint').hidden);if(!$('hint').hidden)$('hint').scrollIntoView({block:'nearest'})}
-$('guide').onclick=()=>$('help').showModal()
+$('clear').onclick=()=>{if(timing().finished)return $('repeat').click();$('entries').innerHTML='';delete drafts[current];openCase(current)}
+$('validate').onclick=()=>validate()
+$('tip').onclick=()=>{if(!timing().finished){timing().hint=true;checkpoint();persist();indicators()}$('hint').hidden=!$('hint').hidden;$('tip').setAttribute('aria-expanded',!$('hint').hidden);if(!$('hint').hidden)$('hint').scrollIntoView({block:'nearest'})}
+$('guide').onclick=()=>{pause();$('help').showModal()}
 $('mobile').onclick=()=>{
  const open=document.querySelector('aside').classList.toggle('open')
  $('mobile').setAttribute('aria-expanded',open)
