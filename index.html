@@ -133,6 +133,28 @@ body{background:var(--page)}
 #hint,.result,.sampleWarning{background:var(--warning);color:var(--warning-ink)}
 .result.ok,.sampleSuccess{background:var(--success);color:var(--success-ink)}
 @media(max-width:440px){#palette{padding:14px}#palette .actions{gap:4px}#palette .actions button{font-size:12px;padding:8px 6px}}
+/* Cuentas anuales en una columna de ejercicio, con subtotales destacados. */
+.pgIntro{padding:0 20px 14px;color:#42586b;font-size:14px}
+.pg table{table-layout:fixed;font-variant-numeric:tabular-nums}
+.pg th,.pg td{padding:6px 18px;text-align:left;font-weight:400}
+.pg td,.pg th:last-child{width:205px;text-align:right}
+.pg input{text-align:right;padding:7px 10px}
+.pg input[aria-invalid=true]{border:2px solid #aa3716}
+.pg thead,.pgSum{background:#edf4f5;color:#19354b}
+.pg .pgSum>*,.pg .pgTotal>*,.pg thead th,.solution .pgSum{font-weight:700}
+.pg .pgSum>*,.pg .pgTotal>*{padding-block:11px}
+.pgTotal{background:var(--accent);color:var(--accent-ink)}
+.pgSub th{padding-left:34px}
+.pg output{font-variant-numeric:tabular-nums}
+@media(max-width:570px){.pg td,.pg th:last-child{width:125px}.pg td,.pg th{padding-inline:7px;font-size:13px}.pg input{padding:8px 4px}.pgSub th{padding-left:15px}.pg .bar h2{font-size:17px}.pg .diff{padding:10px;font-size:13px}}
+.pg{overflow:visible}
+.pgTools{position:sticky;top:0;z-index:2;background:white;border-radius:16px 16px 0 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.pgTools .bar{padding:10px 14px}
+.pgTools .flex{gap:6px}
+.pgTools .bar h2{font-size:16px}
+.pgTools p{font-size:14px;padding:4px 16px 14px;margin:0;max-height:34vh;overflow:auto}
+.pg input{scroll-margin-top:90px}
+@media(max-width:570px){.pgTools .bar h2 svg{display:none}.pgTools .bar h2{font-size:14px}.pgTools button{font-size:12px;padding:6px}}
 </style>
 <body>
 <header><nav><div class="brand"><button id="brandMenu" aria-label="Menú principal" title="Menú principal" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button><button id="paletteItem" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20c4 0-2-6 3-6h3c7 0 5-14-6-14Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></svg>Paleta de colores</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
@@ -190,12 +212,13 @@ body{background:var(--page)}
  <li><b>Comprueba los totales.</b> La diferencia debe ser cero. Para hacer cálculos, pulsa la calculadora de la barra del asiento. Por ejemplo, 200 × 21 % = 42. La tecla C reinicia la calculadora y Esc la cierra. Si necesitas orientación, pulsa «Pista».</li>
  <li><b>Pulsa «Validar asiento».</b> Se revisan las cuentas, la columna y los importes en cualquier orden. Si hay errores, lee la explicación, corrige los apuntes y vuelve a validar. Cuando aciertes, puedes seguir con otro ejercicio o practicar de nuevo.</li>
  </ol>
+ <p><b>Cuentas anuales.</b> Si el bloque incluye una PyG o un balance, rellena las partidas del modelo abreviado del PGC. En la PyG usa el signo menos para los gastos. En el balance resta la amortización acumulada del coste de cada activo. Deja en blanco las partidas sin saldo. Los subtotales son automáticos. Pulsa «Datos» en la barra de la plantilla para consultar el enunciado sin perder tu posición. Pulsa «Validar PyG» o «Validar balance» para comprobar cada partida y consultar la solución. Los colores de los totales siguen la paleta de botones.</p>
  <h3>3. Cómo se calcula la puntuación final</h3>
  <p>Cada ejercicio parte de <b>100 puntos</b>. El máximo que puedes obtener se ajusta según estos criterios.</p>
  <ul>
  <li><b>Intentos.</b> La primera validación es gratuita. Cada validación adicional resta 10 puntos, hasta un máximo de 30.</li>
  <li><b>Pista.</b> Consultarla resta 10 puntos una sola vez por ejercicio, aunque vuelvas a abrirla.</li>
- <li><b>Tiempo.</b> Dispones de 3 minutos por asiento sin descuento. Cada minuto completo adicional resta 2 puntos, hasta un máximo de 10.</li>
+ <li><b>Tiempo.</b> Dispones de 3 minutos por asiento, 9 minutos para la PyG o 12 para el balance sin descuento. Cada minuto completo adicional resta 2 puntos, hasta un máximo de 10.</li>
  </ul>
  <p>El reloj comienza al abrir el ejercicio. Para descansar, pulsa <b>«Pausar»</b> junto al tiempo. El ejercicio queda bloqueado hasta que pulses <b>«Reanudar»</b>. Conservas los apuntes y el descanso no cuenta para la nota.</p>
  <p>El reloj también se pausa al cambiar de pestaña o ejercicio y al consultar la ayuda o los resultados. «Limpiar» borra la respuesta y conserva el tiempo, los intentos y el uso de la pista.</p>
@@ -211,7 +234,7 @@ body{background:var(--page)}
 <div id="screen"><small id="pending"></small><output id="result">0</output></div><div id="keys"></div>
 </dialog>
 <dialog id="importer"><h2>Subir bloque</h2>
-<p>Descarga el ejemplo y edítalo en un editor de texto. Cambia el nombre y copia el ejercicio las veces que necesites. Puedes incluir varios asientos por ejercicio.</p>
+<p>Descarga el ejemplo y edítalo en un editor de texto. Cambia el nombre y copia el ejercicio las veces que necesites. Puedes incluir varios asientos por ejercicio. Los bloques con cuentas anuales admiten también los tipos «balance» y «pyg» con período, partidas y explicación.</p>
 <button id="template">Descargar plantilla JSON</button>
 <p>Indica los importes positivos con punto decimal. Agrupa los apuntes por cuenta en «debe» y «haber». Añade en «cuentas» los códigos nuevos y sus nombres.</p>
 <label>Selecciona el archivo JSON para importarlo en este navegador.<input id="file" type="file" accept=".json,application/json"></label>
@@ -219,7 +242,7 @@ body{background:var(--page)}
 <datalist id="accounts"></datalist>
 <script>
 const $=id=>document.getElementById(id)
-const icons={book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',check:'M4 12l5 5L20 6',reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',bulb:'M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 6 0 0 1 14 0c0 5-4 5-4 8z',plus:'M12 4v16M4 12h16',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',grid:'M3 4h18v16H3zM3 9h18M10 9v11'}
+const icons={calculator:'M4 2h16v20H4zM8 7h8M8 12h1m3 0h1m3 0h1M8 17h1m3 0h1m3 0h1',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',check:'M4 12l5 5L20 6',reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',bulb:'M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 6 0 0 1 14 0c0 5-4 5-4 8z',plus:'M12 4v16M4 12h16',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',grid:'M3 4h18v16H3zM3 9h18M10 9v11'}
 const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon)+b.innerHTML)
 // Catálogo de práctica y asientos modelo. Los importes negativos representan abonos.
@@ -327,6 +350,179 @@ function required(s,field){
  return s.trim()
 }
 const record=v=>v&&typeof v==='object'&&!Array.isArray(v)
+// Modelos abreviados del PGC. Cada subtotal declara las partidas que lo componen.
+const pgModels={
+ pyg:[
+ ['ventas','1. Importe neto de la cifra de negocios'],
+ ['variacion','2. Variación de existencias de productos terminados y en curso'],
+ ['trabajos','3. Trabajos realizados por la empresa para su activo'],
+ ['aprovisionamientos','4. Aprovisionamientos'],
+ ['otrosIngresos','5. Otros ingresos de explotación'],
+ ['personal','6. Gastos de personal'],
+ ['otrosGastos','7. Otros gastos de explotación'],
+ ['amortizacion','8. Amortización del inmovilizado'],
+ ['subvenciones','9. Imputación de subvenciones de inmovilizado no financiero y otras'],
+ ['excesos','10. Excesos de provisiones'],
+ ['deterioro','11. Deterioro y resultado por enajenaciones del inmovilizado'],
+ ['otrosResultados','Otros resultados · hechos excepcionales'],
+ ['explotacion','A) Resultado de explotación','ventas variacion trabajos aprovisionamientos otrosIngresos personal otrosGastos amortizacion subvenciones excesos deterioro otrosResultados'],
+ ['ingresosFin','12. Ingresos financieros'],
+ ['gastosFin','13. Gastos financieros'],
+ ['valorRazonable','14. Variación de valor razonable en instrumentos financieros'],
+ ['cambio','15. Diferencias de cambio'],
+ ['deterioroFin','16. Deterioro y resultado por enajenaciones de instrumentos financieros'],
+ ['financiero','B) Resultado financiero','ingresosFin gastosFin valorRazonable cambio deterioroFin'],
+ ['antes','C) Resultado antes de impuestos (A + B)','explotacion financiero'],
+ ['impuesto','17. Impuestos sobre beneficios'],
+ ['neto','D) Resultado del ejercicio (C + 17)','antes impuesto']
+ ],
+ balance:[
+ ['activo','Activo','anc ac'],
+ ['anc','A) Activo no corriente','intangible material inmobiliarias grupoLP inversionesLP fiscal'],
+ ['intangible','I. Inmovilizado intangible'],
+ ['material','II. Inmovilizado material'],
+ ['inmobiliarias','III. Inversiones inmobiliarias'],
+ ['grupoLP','IV. Inversiones en empresas del grupo y asociadas a largo plazo'],
+ ['inversionesLP','V. Inversiones financieras a largo plazo'],
+ ['fiscal','VI. Activos por impuesto diferido'],
+ ['ac','B) Activo corriente','venta existencias deudores grupoCP inversionesCP anticipoActivo efectivo'],
+ ['venta','I. Activos no corrientes mantenidos para la venta'],
+ ['existencias','II. Existencias'],
+ ['deudores','III. Deudores comerciales y otras cuentas a cobrar','clientes socios otrosDeudores'],
+ ['clientes','1. Clientes por ventas y prestaciones de servicios'],
+ ['socios','2. Accionistas por desembolsos exigidos'],
+ ['otrosDeudores','3. Otros deudores'],
+ ['grupoCP','IV. Inversiones en empresas del grupo y asociadas a corto plazo'],
+ ['inversionesCP','V. Inversiones financieras a corto plazo'],
+ ['anticipoActivo','VI. Periodificaciones a corto plazo · activo'],
+ ['efectivo','VII. Efectivo y otros activos líquidos equivalentes'],
+ ['totalActivo','Total activo (A + B)','activo'],
+ ['financiacion','Patrimonio neto y pasivo','pn pnc pc'],
+ ['pn','A) Patrimonio neto','fondos ajustes donaciones'],
+ ['fondos','A-1) Fondos propios','capital prima reservas propias anteriores aportaciones resultado dividendo instrumentos'],
+ ['capital','I. Capital','escriturado noExigido'],
+ ['escriturado','1. Capital escriturado'],
+ ['noExigido','2. Capital no exigido'],
+ ['prima','II. Prima de emisión'],
+ ['reservas','III. Reservas'],
+ ['propias','IV. Acciones y participaciones en patrimonio propias'],
+ ['anteriores','V. Resultados de ejercicios anteriores'],
+ ['aportaciones','VI. Otras aportaciones de socios'],
+ ['resultado','VII. Resultado del ejercicio'],
+ ['dividendo','VIII. Dividendo a cuenta'],
+ ['instrumentos','IX. Otros instrumentos de patrimonio neto'],
+ ['ajustes','A-2) Ajustes por cambios de valor'],
+ ['donaciones','A-3) Subvenciones, donaciones y legados recibidos'],
+ ['pnc','B) Pasivo no corriente','provLP deudaLP deudaGrupoLP pasivoFiscal diferidoLP'],
+ ['provLP','I. Provisiones a largo plazo'],
+ ['deudaLP','II. Deudas a largo plazo','bancoLP leasingLP otrasLP'],
+ ['bancoLP','1. Deudas con entidades de crédito a largo plazo'],
+ ['leasingLP','2. Acreedores por arrendamiento financiero a largo plazo'],
+ ['otrasLP','3. Otras deudas a largo plazo'],
+ ['deudaGrupoLP','III. Deudas con empresas del grupo y asociadas a largo plazo'],
+ ['pasivoFiscal','IV. Pasivos por impuesto diferido'],
+ ['diferidoLP','V. Periodificaciones a largo plazo'],
+ ['pc','C) Pasivo corriente','vinculados provCP deudaCP deudaGrupoCP acreedores anticipoPasivo'],
+ ['vinculados','I. Pasivos vinculados con activos mantenidos para la venta'],
+ ['provCP','II. Provisiones a corto plazo'],
+ ['deudaCP','III. Deudas a corto plazo','bancoCP leasingCP otrasCP'],
+ ['bancoCP','1. Deudas con entidades de crédito a corto plazo'],
+ ['leasingCP','2. Acreedores por arrendamiento financiero a corto plazo'],
+ ['otrasCP','3. Otras deudas a corto plazo'],
+ ['deudaGrupoCP','IV. Deudas con empresas del grupo y asociadas a corto plazo'],
+ ['acreedores','V. Acreedores comerciales y otras cuentas a pagar','proveedores otrosAcreedores'],
+ ['proveedores','1. Proveedores'],
+ ['otrosAcreedores','2. Otros acreedores'],
+ ['anticipoPasivo','VI. Periodificaciones a corto plazo · pasivo'],
+ ['totalFin','Total patrimonio neto y pasivo (A + B + C)','financiacion']
+ ]
+}
+const statement=()=>cases[current].pg
+function pgTotals(rows,values){
+ const formulas=new Map(rows.map(([k,,sum])=>[k,sum]))
+ const totals={...values}
+ function amount(k){
+  if(!(k in totals))totals[k]=formulas.get(k)?formulas.get(k).split(' ').reduce((n,p)=>n+amount(p),0):0
+  return totals[k]
+ }
+ for(const [key] of rows)amount(key)
+ return totals
+}
+// El JSON solo aporta cifras de detalle. Las fórmulas se mantienen en la aplicación.
+function parseStatement(e,ref){
+ const rows=pgModels[e.tipo],values={}
+ if(!record(e.partidas))throw Error('Faltan las partidas'+ref)
+ for(const [key,v] of Object.entries(e.partidas)){
+  const n=Math.round(v*100)
+  if(!rows.some(([k,,sum])=>k===key&&!sum)||typeof v!=='number'||!Number.isSafeInteger(n)||n/100!==v)throw Error('Partida no válida'+ref+' · '+key)
+  values[key]=n
+ }
+ if(!Object.values(values).some(Boolean))throw Error('Estado sin importes'+ref)
+ const solution=pgTotals(rows,values)
+ if(e.tipo==='balance'&&solution.activo!==solution.financiacion)throw Error('El balance no cuadra'+ref)
+ const item=[required(e.titulo,'el título'+ref),required(e.enunciado,'el enunciado'+ref),required(e.pista,'la pista'+ref)]
+ item.pg={rows,solution,type:e.tipo,period:escapeHtml(required(e.periodo,'el período'+ref)),why:escapeHtml(required(e.explicacion,'la explicación'+ref))}
+ return item
+}
+// Las partidas admiten signo negativo, paréntesis y separadores españoles.
+function pgAmount(value){
+ const s=value.trim().replace('−','-')
+ if(!s)return 0
+ const negative=s.startsWith('-')||/^\(.+\)$/.test(s)
+ const raw=negative?(s.startsWith('-')?s.slice(1):s.slice(1,-1)):s
+ return raw.trim()?cents(raw)*(negative?-1:1):NaN
+}
+const pgFields=()=>[...$('entries').querySelectorAll('[data-line]')]
+function drawStatement(pg){
+ const balance=pg.type==='balance'
+ const rows=pg.rows.map(([k,label,sum])=>{
+  const major=['totalActivo','totalFin','neto'].includes(k)
+  const cls=major?'pgTotal':sum?'pgSum':/^\d/.test(label)&&balance?'pgSub':''
+  return '<tr class="'+cls+'"><th scope="row">'+label+'</th><td>'+(sum?'<output id="sum-'+k+'"></output>':'<input data-line="'+k+'" aria-label="'+label+'" autocomplete="off" placeholder="0,00" inputmode="'+(balance?'decimal':'text')+'">')+'</td></tr>'
+ }).join('')
+ $('validate').lastChild.textContent=balance?'Validar balance':'Validar PyG'
+ $('entries').innerHTML='<article class="pg"><div class="pgTools"><div class="bar flex"><h2>'+icon('grid')+(balance?'Balance de situación':'Pérdidas y ganancias')+'</h2><div class="flex"><button id="pgData" aria-expanded="false" aria-controls="pgSource">Datos</button><button class="calcButton" aria-label="Abrir calculadora" title="Calculadora">'+icon('calculator')+'</button></div></div><p id="pgSource" hidden></p></div><div class="pgIntro"><b>PGC abreviado · '+pg.period+'</b><br>'+(balance?'Introduce valores netos. Separa los vencimientos a corto y largo plazo.':'Escribe los ingresos en positivo y los gastos en negativo, por ejemplo −800.')+' Deja en blanco las partidas sin saldo. Los subtotales se calculan solos.</div><table><thead><tr><th>Partida</th><th>Importe (€)</th></tr></thead><tbody>'+rows+'</tbody></table><div class="diff flex"><span>'+(balance?'Diferencia entre activo y financiación':'Resultado del ejercicio')+'</span><strong id="pgCheck"></strong></div></article>'
+ // Mantiene el enunciado al alcance mientras se recorren las partidas.
+ $('pgSource').textContent=cases[current][1]
+ $('pgData').onclick=()=>{
+  $('pgSource').hidden=!$('pgSource').hidden
+  $('pgData').setAttribute('aria-expanded',!$('pgSource').hidden)
+ }
+ for(const f of pgFields())f.value=drafts[current]?.[f.dataset.line]??''
+}
+function updateStatement(){
+ const values={}
+ for(const f of pgFields()){
+  values[f.dataset.line]=pgAmount(f.value)
+  f.removeAttribute('aria-invalid')
+ }
+ const pg=statement(),v=pgTotals(pg.rows,values)
+ for(const [k,,sum] of pg.rows)if(sum)$('sum-'+k).textContent=Number.isFinite(v[k])?euros(v[k]):'—'
+ const n=pg.type==='balance'?v.activo-v.financiacion:v.neto
+ $('pgCheck').textContent=Number.isFinite(n)?euros(n):'Revisa los importes'
+}
+// No se premian los huecos sin saldo ni se acepta un mero cuadre por compensación.
+function checkStatement(pg,counts,errors,solutions){
+ const fields=new Map(pgFields().map(f=>[f.dataset.line,f]))
+ let body=''
+ for(const [k,label,sum] of pg.rows){
+  const wanted=pg.solution[k]
+  if(!sum){
+   const f=fields.get(k),got=pgAmount(f.value)
+   if(!wanted&&!got&&Number.isFinite(got))continue
+   counts.total++
+   if(got===wanted)counts.right++
+   else{
+    f.setAttribute('aria-invalid','true')
+    const reason=!Number.isFinite(got)?'Formato inválido':!wanted?'Esta partida no tiene saldo':!got?'Falta el importe':got===-wanted?'Signo invertido':'Has indicado '+euros(got)
+    errors.push('<p><b>'+label+'</b> · '+reason+'. Valor correcto '+euros(wanted)+'.</p>')
+   }
+  }
+  if(wanted||sum&&['neto','financiero','explotacion','antes','totalActivo','totalFin'].includes(k))
+   body+='<tr class="'+(sum?'pgSum':'')+'"><td>'+label+'</td><td>'+euros(wanted)+'</td></tr>'
+ }
+ solutions.push('<div class="solution"><b>Solución · '+pg.period+'</b><table>'+body+'</table><p>'+pg.why+'</p></div>')
+}
 function parseBlock(data,key){
  const nombre=required(data?.nombre,'el nombre del bloque')
  if(!Array.isArray(data.ejercicios)||!data.ejercicios.length)throw Error('Añade al menos un ejercicio.')
@@ -338,6 +534,10 @@ function parseBlock(data,key){
  }
  const items=data.ejercicios.map((e,i)=>{
   const ref=' del ejercicio '+(i+1)
+  if(e?.tipo==='balance'||e?.tipo==='pyg'){
+   topics.push(required(e.tema??'Cuentas anuales','el tema'+ref))
+   return parseStatement(e,ref)
+  }
   if(!Array.isArray(e?.asientos)||!e.asientos.length)throw Error('Faltan los asientos'+ref+'.')
   topics.push(required(e.tema??'Práctica','el tema'+ref))
   return [required(e.titulo,'el título'+ref),required(e.enunciado,'el enunciado'+ref),required(e.pista,'la pista'+ref),...e.asientos.map((a,j)=>{
@@ -453,7 +653,7 @@ for(const id of ['help','summary'])$(id).addEventListener('close',resume)
 function grade(t,right,total,extra){
  const retries=Math.min(30,(t.tries-1)*10)
  const hint=t.hint?10:0
- const time=Math.min(10,2*Math.max(0,Math.floor(t.ms/60000)-3*groups().length))
+ const time=Math.min(10,2*Math.max(0,Math.floor(t.ms/60000)-(statement()?(statement().type==='balance'?12:9):3*groups().length)))
  const ceiling=100-retries-hint-time
  const points=Math.round(ceiling*right/(total+extra))
  return {points,retries,hint,time,ceiling}
@@ -464,13 +664,15 @@ function meter(points,label){
 function report(t,right,total,extra,ok){
  const {points,retries,hint,time,ceiling}=grade(t,right,total,extra)
  let note=right?'Has registrado bien '+right+' de '+total+' apuntes. Sigue practicando con las cuentas que faltan por ajustar.':'Empieza por identificar la cuenta que aumenta y comprueba su importe. ¡Inténtalo de nuevo!'
+ if(statement())note=right?'Has calculado bien '+right+' partidas. Revisa las marcadas y vuelve a intentarlo.':'Revisa las partidas y sus signos. ¡Inténtalo de nuevo!'
  if(ok){
   note=t.tries===1?'¡A la primera! Has colocado cada importe en la columna correcta.':'¡Lo has conseguido! Has corregido los errores y cuadrado '+(groups().length===1?'el asiento.':'todos los asientos.')
+  if(statement())note=(t.tries===1?'¡A la primera! ':'¡Lo has conseguido! ')+(statement().type==='balance'?'Has clasificado bien las partidas y el balance cuadra.':'Has calculado correctamente los ingresos, los gastos y el resultado.')
   note+=(t.hint?' Has sabido aplicar la pista.':' Lo has resuelto sin pistas.')+' ¡Sigue practicando!'
   t.finished=true
   if(!t.best||points>t.best.points)t.best={points,tries:t.tries,ms:t.ms,hint:t.hint}
  }
- return '<div class="recap">'+meter(points,'de 100')+'<div><h2>'+(ok?'¡Respuesta correcta!':'Revisa tu respuesta')+'</h2><p>'+note+'</p><div class="metrics"><b>Intentos '+t.tries+'</b><b>Tiempo '+duration(t.ms)+'</b><b>Pista '+(t.hint?'sí':'no')+'</b></div><small>'+right+' de '+(total+extra)+' apuntes correctos · Máximo '+ceiling+' puntos (−'+retries+' por reintentos, −'+hint+' por pista, −'+time+' por tiempo)</small></div></div>'
+ return '<div class="recap">'+meter(points,'de 100')+'<div><h2>'+(ok?'¡Respuesta correcta!':'Revisa tu respuesta')+'</h2><p>'+note+'</p><div class="metrics"><b>Intentos '+t.tries+'</b><b>Tiempo '+duration(t.ms)+'</b><b>Pista '+(t.hint?'sí':'no')+'</b></div><small>'+right+' de '+(total+extra)+(statement()?' partidas correctas':' apuntes correctos')+' · Máximo '+ceiling+' puntos (−'+retries+' por reintentos, −'+hint+' por pista, −'+time+' por tiempo)</small></div></div>'
 }
 // Panel del bloque. Los ejercicios antiguos sin nota se excluyen de la media.
 function dashboard(){
@@ -502,6 +704,10 @@ const blocks=()=>[...document.querySelectorAll('article')]
 const lines=a=>[...a.querySelectorAll('.rows .row')]
 const fields=r=>[...r.querySelectorAll('input')]
 function saveDraft(){
+ if($('entries').querySelector('.pg')){
+  drafts[current]=Object.fromEntries(pgFields().map(f=>[f.dataset.line,f.value]))
+  return
+ }
  if(blocks().length)drafts[current]=blocks().map(a=>lines(a).map(r=>fields(r).map(f=>f.value)))
 }
 function openCase(i){
@@ -521,12 +727,15 @@ function openCase(i){
  $('hint').hidden=true
  $('hint').textContent=cases[i][2]
  $('tip').setAttribute('aria-expanded',false)
+ if(statement())drawStatement(statement())
+ else{
  $('validate').lastChild.textContent=groups().length>1?'Validar asientos':'Validar asiento'
  $('entries').innerHTML=groups().map(([name])=>'<article><div class="bar flex"><h2>'+icon('grid')+(name||'Libro diario')+'</h2><div class="flex"><small>Euros (€)</small><button class="calcButton" title="Calculadora" aria-label="Abrir calculadora" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></svg></button></div></div><div class="row head"><span>#</span><span>Cuenta contable</span><span>Debe</span><span>Haber</span></div><div class="rows"></div><button class="link add">'+icon('plus')+'Añadir fila</button><div class="row total"><span></span><strong>Totales</strong><b data-side="Debe"></b><b data-side="Haber"></b></div><div class="flex diff"><span>Diferencia</span><strong></strong></div></article>').join('')
  blocks().forEach((a,j)=>{
   a.querySelector('.add').onclick=()=>add(a).focus()
   ;(drafts[i]?.[j]||Array(groups().length>1?3:4).fill([])).forEach(v=>add(a,v))
  })
+ }
  update()
  indicators()
  resume()
@@ -558,6 +767,7 @@ const euros=n=>(n/100).toLocaleString('es-ES',{style:'currency',currency:'EUR',m
 function update(){
  $('feedback').innerHTML=''
  $('validate').disabled=false
+ if(statement())return updateStatement()
  blocks().forEach(a=>{
   const totals=[0,0]
   lines(a).forEach((r,j)=>{
@@ -607,7 +817,8 @@ function validate(restoring=false){
  if(!restoring&&($('validate').disabled||t.finished))return
  const counts={right:0,total:0,extra:0}
  const errors=[],solutions=[]
- groups().forEach(([name,model,why],i)=>{
+ if(statement())checkStatement(statement(),counts,errors,solutions)
+ else groups().forEach(([name,model,why],i)=>{
   const issues=review(blocks()[i],model,counts)
   if(issues.length)errors.push((name?'<b>'+name+'</b>':'')+'<ul>'+issues.map(t=>'<li>'+t+'</li>').join('')+'</ul>')
   solutions.push('<div class="solution"><b>'+(name||'Asiento correcto')+'</b><table><tr><th>Cuenta</th><th>Debe</th><th>Haber</th></tr>'+Object.entries(model).sort((a,b)=>Math.sign(b[1])-Math.sign(a[1])).map(([c,n])=>'<tr><td>'+label(c)+'</td><td>'+(n>0?euros(n*100):'')+'</td><td>'+(n<0?euros(-n*100):'')+'</td></tr>').join('')+'</table><p>'+why+'</p></div>')
@@ -618,7 +829,7 @@ function validate(restoring=false){
  const card=report(t,counts.right,counts.total,counts.extra,ok)
  if(ok){
   since=null
-  $('entries').querySelectorAll('input,button:not(.calcButton)').forEach(el=>el.disabled=true)
+  $('entries').querySelectorAll('input,button:not(.calcButton):not(#pgData)').forEach(el=>el.disabled=true)
  }
  indicators()
  $('validate').disabled=true
@@ -633,7 +844,7 @@ function validate(restoring=false){
    let i=(current+1)%cases.length
    while(done.size<cases.length&&done.has(i))i=(i+1)%cases.length
    openCase(i)
-  }else{update();$('entries').scrollIntoView()}
+  }else if(statement()){const bad=$('entries').querySelector('[aria-invalid=true]');bad?.focus();bad?.scrollIntoView({block:'center'})}else{update();$('entries').scrollIntoView()}
  }
  if(!restoring)box.scrollIntoView({block:'start'})
 }
