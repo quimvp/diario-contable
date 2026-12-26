@@ -1,0 +1,11 @@
+---
+layout: null
+---
+[
+{% assign blocks = site.static_files | where: "extname", ".json" | sort: "modified_time" %}
+{% assign separator = "" %}
+{% for file in blocks %}{% if file.path contains "/bloques/" %}
+{{ separator }}{{ file.path | relative_url | jsonify }}
+{% assign separator = "," %}
+{% endif %}{% endfor %}
+]

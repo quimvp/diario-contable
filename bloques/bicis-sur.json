@@ -1,0 +1,89 @@
+{
+  "nombre": "Bicis Sur, S.L. · Primeras operaciones",
+  "cuentas": {
+    "213": "Maquinaria"
+  },
+  "ejercicios": [
+    {
+      "tema": "Constitución y primeras operaciones",
+      "titulo": "Ejercicio 1. Las primeras operaciones de Bicis Sur, S.L.",
+      "enunciado": "Registra las operaciones en orden. Los socios aportan 20.000 € en la cuenta bancaria de la empresa para constituirla. Bicis Sur compra maquinaria por 5.000 € más IVA y la paga por banco. Después compra mercaderías por 3.000 € más IVA a pagar en 30 días y vende mercaderías por 6.000 € más IVA a crédito. El banco ingresa en la cuenta de la empresa un préstamo de 10.000 € a cinco años. Finalmente, la empresa cobra al cliente y paga al proveedor por banco. Aplica el 21 % de IVA a las compras y a la venta. Registra el cobro y el pago en dos asientos separados.",
+      "pista": "Distingue la maquinaria que utilizará la empresa de las mercaderías destinadas a la venta. En las operaciones a crédito, el saldo pendiente incluye el IVA. Cuando cobres o pagues, cancela ese saldo sin volver a registrar el impuesto.",
+      "asientos": [
+        {
+          "titulo": "a) Constitución de la empresa",
+          "debe": {
+            "572": 20000
+          },
+          "haber": {
+            "100": 20000
+          },
+          "explicacion": "La aportación de los socios aumenta el saldo del banco (572) en el Debe y el capital social (100) en el Haber por el mismo importe."
+        },
+        {
+          "titulo": "b) Compra de maquinaria · 5.000 € más IVA, por banco",
+          "debe": {
+            "213": 5000,
+            "472": 1050
+          },
+          "haber": {
+            "572": 6050
+          },
+          "explicacion": "La maquinaria se utilizará en la actividad de la empresa y se registra como activo no corriente (213). El IVA soportado (472) es 5.000 × 21 % = 1.050 €. Del banco (572) salen 6.050 €."
+        },
+        {
+          "titulo": "c) Compra de mercaderías · 3.000 € más IVA, a 30 días",
+          "debe": {
+            "472": 630,
+            "600": 3000
+          },
+          "haber": {
+            "400": 3630
+          },
+          "explicacion": "Se cargan la compra (600) por 3.000 € y el IVA soportado (472) por 630 €. Como el pago queda pendiente, se abonan 3.630 € a proveedores (400)."
+        },
+        {
+          "titulo": "d) Venta de mercaderías · 6.000 € más IVA, a crédito",
+          "debe": {
+            "430": 7260
+          },
+          "haber": {
+            "477": 1260,
+            "700": 6000
+          },
+          "explicacion": "La venta (700) y el IVA repercutido (477) van al Haber. El IVA es 6.000 × 21 % = 1.260 €. El cliente debe el total de la factura, por lo que se cargan 7.260 € a clientes (430)."
+        },
+        {
+          "titulo": "e) Préstamo bancario · 10.000 € a cinco años",
+          "debe": {
+            "572": 10000
+          },
+          "haber": {
+            "170": 10000
+          },
+          "explicacion": "El ingreso aumenta el saldo del banco (572). En este supuesto se registra el préstamo en la cuenta 170 porque el plazo de devolución es de cinco años y no se detalla un calendario de cuotas."
+        },
+        {
+          "titulo": "f.1) Cobro al cliente por banco",
+          "debe": {
+            "572": 7260
+          },
+          "haber": {
+            "430": 7260
+          },
+          "explicacion": "Entran 7.260 € en el banco (572) y se cancela el derecho de cobro frente al cliente (430). El IVA ya se registró al contabilizar la venta."
+        },
+        {
+          "titulo": "f.2) Pago al proveedor por banco",
+          "debe": {
+            "400": 3630
+          },
+          "haber": {
+            "572": 3630
+          },
+          "explicacion": "Se cargan 3.630 € a proveedores (400) para cancelar la deuda y se abona el mismo importe en bancos (572) por la salida de dinero. El IVA ya se registró en la compra."
+        }
+      ]
+    }
+  ]
+}

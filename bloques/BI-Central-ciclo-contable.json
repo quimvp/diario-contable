@@ -1,0 +1,936 @@
+{
+  "nombre": "BI-Central · Ciclo SaaS con balance y PyG del PGC",
+  "cuentas": {
+    "129": "Resultado del ejercicio",
+    "206": "Aplicaciones informáticas",
+    "217": "Equipos para procesos de información",
+    "473": "Hacienda Pública, retenciones y pagos a cuenta",
+    "480": "Gastos anticipados",
+    "485": "Ingresos anticipados",
+    "625": "Primas de seguros",
+    "678": "Gastos excepcionales",
+    "680": "Amortización del inmovilizado intangible",
+    "2806": "Amortización acumulada de aplicaciones informáticas",
+    "2817": "Amortización acumulada de equipos informáticos",
+    "4109": "Acreedores por prestaciones de servicios, facturas pendientes de recibir o formalizar",
+    "4700": "Hacienda Pública, deudora por IVA",
+    "4740": "Activos por diferencias temporarias deducibles",
+    "4750": "Hacienda Pública, acreedora por IVA",
+    "4752": "Hacienda Pública, acreedora por impuesto sobre sociedades",
+    "5200": "Préstamos a corto plazo de entidades de crédito",
+    "5292": "Provisión a corto plazo para otras responsabilidades",
+    "6300": "Impuesto corriente",
+    "6301": "Impuesto diferido"
+  },
+  "ejercicios": [
+    {
+      "tema": "01 · Apertura y financiación",
+      "titulo": "Apertura de BI-Central",
+      "enunciado": "1 de enero de 20X5. BI-Central, S.L. comercializa por suscripción un software en la nube para gestionar avisos, técnicos y facturación de empresas de servicios. Abre el ejercicio con 62.000 € en bancos, 60.000 € de capital social y 2.000 € de impuesto sobre sociedades del año anterior pendientes de pago. No hay otros saldos. Trabaja en orden y lleva un mayor para el cierre. Los importes trimestrales agrupan operaciones homogéneas.",
+      "pista": "En la apertura, los activos van al Debe y la financiación propia y ajena al Haber.",
+      "asientos": [
+        {
+          "titulo": "01/01 · Asiento de apertura",
+          "debe": {
+            "572": 62000
+          },
+          "haber": {
+            "100": 60000,
+            "4752": 2000
+          },
+          "explicacion": "Los 62.000 € disponibles se financian con 60.000 € de capital y una deuda fiscal de 2.000 €. El impuesto anterior ya se reconoció como gasto en su ejercicio."
+        }
+      ]
+    },
+    {
+      "tema": "01 · Apertura y financiación",
+      "titulo": "Préstamo para ampliar la plataforma",
+      "enunciado": "El 1 de enero el banco ingresa 20.000 € sin comisiones. BI-Central devolverá 5.000 € de principal cada 31 de diciembre durante cuatro años. El interés anual es del 4 % sobre el capital pendiente. Registra solo la entrada del préstamo, separando los vencimientos.",
+      "pista": "Clasifica como deuda corriente el principal que vencerá dentro de doce meses.",
+      "asientos": [
+        {
+          "titulo": "01/01 · Disposición del préstamo",
+          "debe": {
+            "572": 20000
+          },
+          "haber": {
+            "170": 15000,
+            "5200": 5000
+          },
+          "explicacion": "El primer vencimiento es de 5.000 € a corto plazo. Los otros tres suman 15.000 € a largo plazo. Los intereses se reconocerán cuando se devenguen."
+        }
+      ]
+    },
+    {
+      "tema": "02 · 1.º trimestre",
+      "titulo": "Compra de servidores",
+      "enunciado": "El 1 de enero BI-Central compra servidores por 12.000 € más IVA del 21 % y paga por banco. Se ponen en funcionamiento ese día. Vida útil de cuatro años, sin valor residual. Registra la compra.",
+      "pista": "Son bienes de uso duradero. El IVA deducible se registra aparte.",
+      "asientos": [
+        {
+          "titulo": "01/01 · Servidores",
+          "debe": {
+            "217": 12000,
+            "472": 2520
+          },
+          "haber": {
+            "572": 14520
+          },
+          "explicacion": "Se activa el equipo por 12.000 €. El IVA deducible es de 2.520 € y la salida bancaria asciende a 14.520 €."
+        }
+      ]
+    },
+    {
+      "tema": "02 · 1.º trimestre",
+      "titulo": "Facturación y cobro de cuotas · T1",
+      "enunciado": "Las suscripciones ordinarias prestadas a empresas españolas en el trimestre suman 10.000 € más IVA del 21 %. Factura a crédito y registra después el cobro por banco del total facturado.",
+      "pista": "Usa la cuenta de prestación de servicios. Los clientes deben la base más el IVA.",
+      "asientos": [
+        {
+          "titulo": "Cuotas SaaS devengadas",
+          "debe": {
+            "430": 12100
+          },
+          "haber": {
+            "477": 2100,
+            "705": 10000
+          },
+          "explicacion": "Se facturan 10.000 € por el uso de la plataforma y 2100 € de IVA repercutido. El derecho de cobro asciende a 12.100 €."
+        },
+        {
+          "titulo": "Cobro por banco",
+          "debe": {
+            "572": 12100
+          },
+          "haber": {
+            "430": 12100
+          },
+          "explicacion": "Se carga el banco por 12.100 € y se reduce el saldo del cliente por el mismo importe."
+        }
+      ]
+    },
+    {
+      "tema": "02 · 1.º trimestre",
+      "titulo": "Nóminas y seguros sociales · T1",
+      "enunciado": "El resumen trimestral del equipo de soporte recoge 9.000 € brutos, 2.700 € de Seguridad Social empresarial, 600 € de cuota obrera y 1.200 € de IRPF. Registra el devengo con el líquido pendiente, el pago de los salarios y el ingreso conjunto de las cuotas y retenciones. Todos los pagos se realizan por banco y quedan saldados en el trimestre.",
+      "pista": "La cuota empresarial es un gasto adicional. Solo la cuota obrera y el IRPF reducen el líquido.",
+      "asientos": [
+        {
+          "titulo": "Devengo de la nómina",
+          "debe": {
+            "640": 9000,
+            "642": 2700
+          },
+          "haber": {
+            "465": 7200,
+            "476": 3300,
+            "4751": 1200
+          },
+          "explicacion": "El líquido es 9.000 − 600 − 1.200 = 7.200 €. La deuda con la Seguridad Social suma 2.700 + 600 = 3.300 €."
+        },
+        {
+          "titulo": "Transferencia al personal",
+          "debe": {
+            "465": 7200
+          },
+          "haber": {
+            "572": 7200
+          },
+          "explicacion": "Se cancela la remuneración pendiente con la transferencia de 7.200 €."
+        },
+        {
+          "titulo": "Pago de cuotas e IRPF",
+          "debe": {
+            "476": 3300,
+            "4751": 1200
+          },
+          "haber": {
+            "572": 4500
+          },
+          "explicacion": "La salida de 4.500 € salda las dos obligaciones con organismos públicos."
+        }
+      ]
+    },
+    {
+      "tema": "02 · 1.º trimestre",
+      "titulo": "Liquidación del IVA · T1",
+      "enunciado": "31/03. Liquida el IVA con 2100 € de IVA repercutido y 2520 € de IVA soportado deducible. No hay saldos anteriores a compensar. Deja el resultado pendiente para el trimestre siguiente.",
+      "pista": "Cancela la 477 en el Debe y la 472 en el Haber. Distingue un crédito a compensar de una deuda a ingresar.",
+      "asientos": [
+        {
+          "titulo": "31/03 · Liquidación trimestral",
+          "debe": {
+            "477": 2100,
+            "4700": 420
+          },
+          "haber": {
+            "472": 2520
+          },
+          "explicacion": "El IVA deducible supera al repercutido en 420 €. La 4700 recoge el derecho a compensar en el siguiente trimestre."
+        }
+      ]
+    },
+    {
+      "tema": "03 · 2.º trimestre",
+      "titulo": "Pagos fiscales de abril",
+      "enunciado": "En abril BI-Central arrastra un saldo de IVA a compensar, sin pago de IVA. Solo realiza un pago fraccionado de 500 € por banco a cuenta del impuesto sobre sociedades de 20X5. Registra cada pago por separado.",
+      "pista": "Distingue la cancelación de una deuda de un anticipo fiscal.",
+      "asientos": [
+        {
+          "titulo": "Pago a cuenta del impuesto sobre sociedades",
+          "debe": {
+            "473": 500
+          },
+          "haber": {
+            "572": 500
+          },
+          "explicacion": "El pago fraccionado es un anticipo que se descontará al calcular la deuda fiscal del año."
+        }
+      ]
+    },
+    {
+      "tema": "03 · 2.º trimestre",
+      "titulo": "Licencia de software en propiedad",
+      "enunciado": "El 1 de abril se adquiere y empieza a utilizar una licencia perpetua de software de monitorización por 6.000 € más IVA del 21 %. Se paga por banco. Vida útil de tres años, sin valor residual. Registra la adquisición.",
+      "pista": "Diferencia un programa adquirido para varios años de una cuota mensual de servicio.",
+      "asientos": [
+        {
+          "titulo": "01/04 · Aplicación informática",
+          "debe": {
+            "206": 6000,
+            "472": 1260
+          },
+          "haber": {
+            "572": 7260
+          },
+          "explicacion": "Se reconoce un intangible por 6.000 € y un IVA deducible de 1.260 €. No se lleva toda la licencia a gasto al comprarla."
+        }
+      ]
+    },
+    {
+      "tema": "03 · 2.º trimestre",
+      "titulo": "Facturación y cobro de cuotas · T2",
+      "enunciado": "Las suscripciones ordinarias prestadas a empresas españolas en el trimestre suman 24.000 € más IVA del 21 %. Factura a crédito y registra después el cobro por banco del total facturado.",
+      "pista": "Usa la cuenta de prestación de servicios. Los clientes deben la base más el IVA.",
+      "asientos": [
+        {
+          "titulo": "Cuotas SaaS devengadas",
+          "debe": {
+            "430": 29040
+          },
+          "haber": {
+            "477": 5040,
+            "705": 24000
+          },
+          "explicacion": "Se facturan 24.000 € por el uso de la plataforma y 5040 € de IVA repercutido. El derecho de cobro asciende a 29.040 €."
+        },
+        {
+          "titulo": "Cobro por banco",
+          "debe": {
+            "572": 29040
+          },
+          "haber": {
+            "430": 29040
+          },
+          "explicacion": "Se carga el banco por 29.040 € y se reduce el saldo del cliente por el mismo importe."
+        }
+      ]
+    },
+    {
+      "tema": "03 · 2.º trimestre",
+      "titulo": "Infraestructura en la nube · T2",
+      "enunciado": "El proveedor español de alojamiento en la nube factura 2.000 € más IVA del 21 % por el trimestre. Registra la factura pendiente y después su pago íntegro por banco. Usa la 629 para el servicio.",
+      "pista": "El alojamiento contratado no da a BI-Central la propiedad de los servidores.",
+      "asientos": [
+        {
+          "titulo": "Servicio de alojamiento",
+          "debe": {
+            "472": 420,
+            "629": 2000
+          },
+          "haber": {
+            "410": 2420
+          },
+          "explicacion": "El servicio consumido genera un gasto de 2.000 € y 420 € de IVA soportado. El acreedor es un proveedor de servicios."
+        },
+        {
+          "titulo": "Pago al proveedor",
+          "debe": {
+            "410": 2420
+          },
+          "haber": {
+            "572": 2420
+          },
+          "explicacion": "El pago cancela los 2.420 € pendientes sin volver a registrar el gasto."
+        }
+      ]
+    },
+    {
+      "tema": "03 · 2.º trimestre",
+      "titulo": "Nóminas y seguros sociales · T2",
+      "enunciado": "El resumen trimestral del equipo de soporte recoge 9.000 € brutos, 2.700 € de Seguridad Social empresarial, 600 € de cuota obrera y 1.200 € de IRPF. Registra el devengo con el líquido pendiente, el pago de los salarios y el ingreso conjunto de las cuotas y retenciones. Todos los pagos se realizan por banco y quedan saldados en el trimestre.",
+      "pista": "La cuota empresarial es un gasto adicional. Solo la cuota obrera y el IRPF reducen el líquido.",
+      "asientos": [
+        {
+          "titulo": "Devengo de la nómina",
+          "debe": {
+            "640": 9000,
+            "642": 2700
+          },
+          "haber": {
+            "465": 7200,
+            "476": 3300,
+            "4751": 1200
+          },
+          "explicacion": "El líquido es 9.000 − 600 − 1.200 = 7.200 €. La deuda con la Seguridad Social suma 2.700 + 600 = 3.300 €."
+        },
+        {
+          "titulo": "Transferencia al personal",
+          "debe": {
+            "465": 7200
+          },
+          "haber": {
+            "572": 7200
+          },
+          "explicacion": "Se cancela la remuneración pendiente con la transferencia de 7.200 €."
+        },
+        {
+          "titulo": "Pago de cuotas e IRPF",
+          "debe": {
+            "476": 3300,
+            "4751": 1200
+          },
+          "haber": {
+            "572": 4500
+          },
+          "explicacion": "La salida de 4.500 € salda las dos obligaciones con organismos públicos."
+        }
+      ]
+    },
+    {
+      "tema": "03 · 2.º trimestre",
+      "titulo": "Liquidación del IVA · T2",
+      "enunciado": "30/06. Liquida el IVA con 5040 € de IVA repercutido y 1680 € de IVA soportado deducible. Aplica los 420 € a compensar del primer trimestre. Deja el resultado pendiente para el trimestre siguiente.",
+      "pista": "Cancela la 477 en el Debe y la 472 en el Haber. Distingue un crédito a compensar de una deuda a ingresar.",
+      "asientos": [
+        {
+          "titulo": "30/06 · Liquidación trimestral",
+          "debe": {
+            "477": 5040
+          },
+          "haber": {
+            "472": 1680,
+            "4700": 420,
+            "4750": 2940
+          },
+          "explicacion": "5040 € − 1680 € − 420 € = 2940 € a ingresar. La deuda se reconoce en la 4750 hasta que se pague."
+        }
+      ]
+    },
+    {
+      "tema": "04 · 3.º trimestre",
+      "titulo": "Pagos fiscales de julio",
+      "enunciado": "En julio BI-Central ingresa por banco el IVA del trimestre anterior (2.940 €) y realiza un pago fraccionado de 500 € por banco a cuenta del impuesto sobre sociedades de 20X5. Registra cada pago por separado.",
+      "pista": "Distingue la cancelación de una deuda de un anticipo fiscal.",
+      "asientos": [
+        {
+          "titulo": "Ingreso del IVA anterior",
+          "debe": {
+            "4750": 2940
+          },
+          "haber": {
+            "572": 2940
+          },
+          "explicacion": "Se cancela la deuda por IVA del trimestre anterior contra el banco. El pago no genera un gasto."
+        },
+        {
+          "titulo": "Pago a cuenta del impuesto sobre sociedades",
+          "debe": {
+            "473": 500
+          },
+          "haber": {
+            "572": 500
+          },
+          "explicacion": "El pago fraccionado es un anticipo que se descontará al calcular la deuda fiscal del año."
+        }
+      ]
+    },
+    {
+      "tema": "04 · 3.º trimestre",
+      "titulo": "Seguro y pago del impuesto anterior",
+      "enunciado": "El 1 de julio se pagan por banco 2.400 € por el seguro de ciberriesgos del 1 de julio de 20X5 al 30 de junio de 20X6, sin IVA. Registra inicialmente toda la prima como gasto. El 25 de julio se pagan por banco los 2.000 € del impuesto sobre sociedades de 20X4 pendientes en la apertura.",
+      "pista": "El seguro se ajustará en diciembre. El pago de julio cancela una deuda de apertura.",
+      "asientos": [
+        {
+          "titulo": "01/07 · Póliza anual",
+          "debe": {
+            "625": 2400
+          },
+          "haber": {
+            "572": 2400
+          },
+          "explicacion": "Se carga la prima completa. En el cierre quedará como gasto únicamente la cobertura consumida."
+        },
+        {
+          "titulo": "25/07 · Pago del impuesto de 20X4",
+          "debe": {
+            "4752": 2000
+          },
+          "haber": {
+            "572": 2000
+          },
+          "explicacion": "La deuda fiscal de apertura queda saldada. No se repite el gasto de 20X4."
+        }
+      ]
+    },
+    {
+      "tema": "04 · 3.º trimestre",
+      "titulo": "Facturación y cobro de cuotas · T3",
+      "enunciado": "Las suscripciones ordinarias prestadas a empresas españolas en el trimestre suman 30.000 € más IVA del 21 %. Factura a crédito y registra después el cobro por banco del total facturado.",
+      "pista": "Usa la cuenta de prestación de servicios. Los clientes deben la base más el IVA.",
+      "asientos": [
+        {
+          "titulo": "Cuotas SaaS devengadas",
+          "debe": {
+            "430": 36300
+          },
+          "haber": {
+            "477": 6300,
+            "705": 30000
+          },
+          "explicacion": "Se facturan 30.000 € por el uso de la plataforma y 6300 € de IVA repercutido. El derecho de cobro asciende a 36.300 €."
+        },
+        {
+          "titulo": "Cobro por banco",
+          "debe": {
+            "572": 36300
+          },
+          "haber": {
+            "430": 36300
+          },
+          "explicacion": "Se carga el banco por 36.300 € y se reduce el saldo del cliente por el mismo importe."
+        }
+      ]
+    },
+    {
+      "tema": "04 · 3.º trimestre",
+      "titulo": "Infraestructura en la nube · T3",
+      "enunciado": "El proveedor español de alojamiento en la nube factura 2.000 € más IVA del 21 % por el trimestre. Registra la factura pendiente y después su pago íntegro por banco. Usa la 629 para el servicio.",
+      "pista": "El alojamiento contratado no da a BI-Central la propiedad de los servidores.",
+      "asientos": [
+        {
+          "titulo": "Servicio de alojamiento",
+          "debe": {
+            "472": 420,
+            "629": 2000
+          },
+          "haber": {
+            "410": 2420
+          },
+          "explicacion": "El servicio consumido genera un gasto de 2.000 € y 420 € de IVA soportado. El acreedor es un proveedor de servicios."
+        },
+        {
+          "titulo": "Pago al proveedor",
+          "debe": {
+            "410": 2420
+          },
+          "haber": {
+            "572": 2420
+          },
+          "explicacion": "El pago cancela los 2.420 € pendientes sin volver a registrar el gasto."
+        }
+      ]
+    },
+    {
+      "tema": "04 · 3.º trimestre",
+      "titulo": "Nóminas y seguros sociales · T3",
+      "enunciado": "El resumen trimestral del equipo de soporte recoge 9.000 € brutos, 2.700 € de Seguridad Social empresarial, 600 € de cuota obrera y 1.200 € de IRPF. Registra el devengo con el líquido pendiente, el pago de los salarios y el ingreso conjunto de las cuotas y retenciones. Todos los pagos se realizan por banco y quedan saldados en el trimestre.",
+      "pista": "La cuota empresarial es un gasto adicional. Solo la cuota obrera y el IRPF reducen el líquido.",
+      "asientos": [
+        {
+          "titulo": "Devengo de la nómina",
+          "debe": {
+            "640": 9000,
+            "642": 2700
+          },
+          "haber": {
+            "465": 7200,
+            "476": 3300,
+            "4751": 1200
+          },
+          "explicacion": "El líquido es 9.000 − 600 − 1.200 = 7.200 €. La deuda con la Seguridad Social suma 2.700 + 600 = 3.300 €."
+        },
+        {
+          "titulo": "Transferencia al personal",
+          "debe": {
+            "465": 7200
+          },
+          "haber": {
+            "572": 7200
+          },
+          "explicacion": "Se cancela la remuneración pendiente con la transferencia de 7.200 €."
+        },
+        {
+          "titulo": "Pago de cuotas e IRPF",
+          "debe": {
+            "476": 3300,
+            "4751": 1200
+          },
+          "haber": {
+            "572": 4500
+          },
+          "explicacion": "La salida de 4.500 € salda las dos obligaciones con organismos públicos."
+        }
+      ]
+    },
+    {
+      "tema": "04 · 3.º trimestre",
+      "titulo": "Liquidación del IVA · T3",
+      "enunciado": "30/09. Liquida el IVA con 6300 € de IVA repercutido y 420 € de IVA soportado deducible. No hay saldos anteriores a compensar. Deja el resultado pendiente para el trimestre siguiente.",
+      "pista": "Cancela la 477 en el Debe y la 472 en el Haber. Distingue un crédito a compensar de una deuda a ingresar.",
+      "asientos": [
+        {
+          "titulo": "30/09 · Liquidación trimestral",
+          "debe": {
+            "477": 6300
+          },
+          "haber": {
+            "472": 420,
+            "4750": 5880
+          },
+          "explicacion": "6300 € − 420 € = 5880 € a ingresar. La deuda se reconoce en la 4750 hasta que se pague."
+        }
+      ]
+    },
+    {
+      "tema": "05 · 4.º trimestre",
+      "titulo": "Pagos fiscales de octubre",
+      "enunciado": "En octubre BI-Central ingresa por banco el IVA del trimestre anterior (5.880 €) y realiza un pago fraccionado de 500 € por banco a cuenta del impuesto sobre sociedades de 20X5. Registra cada pago por separado.",
+      "pista": "Distingue la cancelación de una deuda de un anticipo fiscal.",
+      "asientos": [
+        {
+          "titulo": "Ingreso del IVA anterior",
+          "debe": {
+            "4750": 5880
+          },
+          "haber": {
+            "572": 5880
+          },
+          "explicacion": "Se cancela la deuda por IVA del trimestre anterior contra el banco. El pago no genera un gasto."
+        },
+        {
+          "titulo": "Pago a cuenta del impuesto sobre sociedades",
+          "debe": {
+            "473": 500
+          },
+          "haber": {
+            "572": 500
+          },
+          "explicacion": "El pago fraccionado es un anticipo que se descontará al calcular la deuda fiscal del año."
+        }
+      ]
+    },
+    {
+      "tema": "05 · 4.º trimestre",
+      "titulo": "Plan anual cobrado por adelantado",
+      "enunciado": "El 1 de octubre una empresa de mantenimiento contrata un plan SaaS de 12.000 € más IVA del 21 % desde ese día hasta el 30 de septiembre de 20X6. Factura y cobra por banco en un solo asiento. Registra inicialmente toda la base en la 705 para periodificarla al cierre. Este contrato se añade a las cuotas ordinarias.",
+      "pista": "El cobro incluye todo el IVA. El ajuste posterior afectará solo al ingreso.",
+      "asientos": [
+        {
+          "titulo": "01/10 · Suscripción anual",
+          "debe": {
+            "572": 14520
+          },
+          "haber": {
+            "477": 2520,
+            "705": 12000
+          },
+          "explicacion": "Se cobran 12.000 + 2.520 = 14.520 €. El IVA se incluye íntegro en el cuarto trimestre. El servicio se presta a lo largo de doce meses."
+        }
+      ]
+    },
+    {
+      "tema": "05 · 4.º trimestre",
+      "titulo": "Facturación y cobro de cuotas · T4",
+      "enunciado": "Las suscripciones ordinarias prestadas a empresas españolas en el trimestre suman 36.000 € más IVA del 21 %. Factura a crédito y registra después el cobro por banco de todas las cuotas salvo una factura de 6.000 € más IVA. Excluye el plan anual ya registrado.",
+      "pista": "Usa la cuenta de prestación de servicios. Los clientes deben la base más el IVA.",
+      "asientos": [
+        {
+          "titulo": "Cuotas SaaS devengadas",
+          "debe": {
+            "430": 43560
+          },
+          "haber": {
+            "477": 7560,
+            "705": 36000
+          },
+          "explicacion": "Se facturan 36.000 € por el uso de la plataforma y 7560 € de IVA repercutido. El derecho de cobro asciende a 43.560 €."
+        },
+        {
+          "titulo": "Cobro por banco",
+          "debe": {
+            "572": 36300
+          },
+          "haber": {
+            "430": 36300
+          },
+          "explicacion": "Se carga el banco por 36.300 € y se reduce el saldo del cliente por el mismo importe. Quedan pendientes 7.260 €."
+        }
+      ]
+    },
+    {
+      "tema": "05 · 4.º trimestre",
+      "titulo": "Infraestructura en la nube · T4",
+      "enunciado": "El proveedor español de alojamiento en la nube factura 2.000 € más IVA del 21 % por el trimestre. Registra la factura pendiente y después su pago íntegro por banco. Usa la 629 para el servicio.",
+      "pista": "El alojamiento contratado no da a BI-Central la propiedad de los servidores.",
+      "asientos": [
+        {
+          "titulo": "Servicio de alojamiento",
+          "debe": {
+            "472": 420,
+            "629": 2000
+          },
+          "haber": {
+            "410": 2420
+          },
+          "explicacion": "El servicio consumido genera un gasto de 2.000 € y 420 € de IVA soportado. El acreedor es un proveedor de servicios."
+        },
+        {
+          "titulo": "Pago al proveedor",
+          "debe": {
+            "410": 2420
+          },
+          "haber": {
+            "572": 2420
+          },
+          "explicacion": "El pago cancela los 2.420 € pendientes sin volver a registrar el gasto."
+        }
+      ]
+    },
+    {
+      "tema": "05 · 4.º trimestre",
+      "titulo": "Nóminas y seguros sociales · T4",
+      "enunciado": "El resumen trimestral del equipo de soporte recoge 9.000 € brutos, 2.700 € de Seguridad Social empresarial, 600 € de cuota obrera y 1.200 € de IRPF. Registra el devengo con el líquido pendiente, el pago de los salarios y el ingreso conjunto de las cuotas y retenciones. Todos los pagos se realizan por banco y quedan saldados en el trimestre.",
+      "pista": "La cuota empresarial es un gasto adicional. Solo la cuota obrera y el IRPF reducen el líquido.",
+      "asientos": [
+        {
+          "titulo": "Devengo de la nómina",
+          "debe": {
+            "640": 9000,
+            "642": 2700
+          },
+          "haber": {
+            "465": 7200,
+            "476": 3300,
+            "4751": 1200
+          },
+          "explicacion": "El líquido es 9.000 − 600 − 1.200 = 7.200 €. La deuda con la Seguridad Social suma 2.700 + 600 = 3.300 €."
+        },
+        {
+          "titulo": "Transferencia al personal",
+          "debe": {
+            "465": 7200
+          },
+          "haber": {
+            "572": 7200
+          },
+          "explicacion": "Se cancela la remuneración pendiente con la transferencia de 7.200 €."
+        },
+        {
+          "titulo": "Pago de cuotas e IRPF",
+          "debe": {
+            "476": 3300,
+            "4751": 1200
+          },
+          "haber": {
+            "572": 4500
+          },
+          "explicacion": "La salida de 4.500 € salda las dos obligaciones con organismos públicos."
+        }
+      ]
+    },
+    {
+      "tema": "05 · 4.º trimestre",
+      "titulo": "Liquidación del IVA · T4",
+      "enunciado": "31/12. Liquida el IVA con 10.080 € de IVA repercutido y 420 € de IVA soportado deducible. No hay saldos anteriores a compensar. Deja el resultado pendiente para el trimestre siguiente.",
+      "pista": "Cancela la 477 en el Debe y la 472 en el Haber. Distingue un crédito a compensar de una deuda a ingresar.",
+      "asientos": [
+        {
+          "titulo": "31/12 · Liquidación trimestral",
+          "debe": {
+            "477": 10080
+          },
+          "haber": {
+            "472": 420,
+            "4750": 9660
+          },
+          "explicacion": "10.080 € − 420 € = 9660 € a ingresar. La deuda se reconoce en la 4750 hasta que se pague."
+        }
+      ]
+    },
+    {
+      "tema": "06 · Ajustes a 31 de diciembre",
+      "titulo": "Intereses y vencimientos",
+      "enunciado": "El préstamo de 20.000 € devenga el 4 % anual. El 31 de diciembre se paga por banco el interés de todo el año junto con 5.000 € de principal ya clasificados a corto plazo. Reclasifica después los 5.000 € que vencen en diciembre de 20X6.",
+      "pista": "Calcula el interés antes de amortizar el principal. El cambio de plazo no mueve dinero.",
+      "asientos": [
+        {
+          "titulo": "Pago de la cuota anual",
+          "debe": {
+            "662": 800,
+            "5200": 5000
+          },
+          "haber": {
+            "572": 5800
+          },
+          "explicacion": "El gasto financiero es 20.000 × 4 % = 800 €. Los otros 5.000 € reducen la deuda."
+        },
+        {
+          "titulo": "Reclasificación del préstamo",
+          "debe": {
+            "170": 5000
+          },
+          "haber": {
+            "5200": 5000
+          },
+          "explicacion": "De los 15.000 € aún pendientes, 5.000 € vencen en el próximo ejercicio y 10.000 € a largo plazo."
+        }
+      ]
+    },
+    {
+      "tema": "06 · Ajustes a 31 de diciembre",
+      "titulo": "Periodificación del seguro y las cuotas",
+      "enunciado": "El seguro de 2.400 € se cargó íntegro a gasto el 1 de julio por doce meses. El plan anual de 12.000 € se registró íntegro como ingreso el 1 de octubre. Ajusta por meses completos la parte de ambos contratos que corresponde a 20X6.",
+      "pista": "Separa los meses de cobertura futura y los meses pendientes de servicio. No modifiques el IVA.",
+      "asientos": [
+        {
+          "titulo": "Gasto anticipado",
+          "debe": {
+            "480": 1200
+          },
+          "haber": {
+            "625": 1200
+          },
+          "explicacion": "Se difieren seis meses del seguro, 2.400 × 6/12 = 1.200 €. Queda un activo corriente por la cobertura futura."
+        },
+        {
+          "titulo": "Ingreso anticipado",
+          "debe": {
+            "705": 9000
+          },
+          "haber": {
+            "485": 9000
+          },
+          "explicacion": "Solo se han ganado 3.000 € por octubre, noviembre y diciembre. Los otros nueve meses, 9.000 €, son una obligación de prestar el servicio."
+        }
+      ]
+    },
+    {
+      "tema": "06 · Ajustes a 31 de diciembre",
+      "titulo": "Factura pendiente de recibir",
+      "enunciado": "En diciembre se consume un servicio extraordinario de nube valorado en 1.000 € antes de IVA. El proveedor emitirá la factura en enero. Usa la 629 y registra solo el gasto devengado y la deuda pendiente de factura.",
+      "pista": "No incluyas cuota de IVA deducible en esta estimación.",
+      "asientos": [
+        {
+          "titulo": "Servicio consumido en diciembre",
+          "debe": {
+            "629": 1000
+          },
+          "haber": {
+            "4109": 1000
+          },
+          "explicacion": "El coste corresponde a 20X5 aunque se facture después. Se reconoce la deuda en la 4109 hasta recibir la factura."
+        }
+      ]
+    },
+    {
+      "tema": "06 · Ajustes a 31 de diciembre",
+      "titulo": "Provisión por una reclamación",
+      "enunciado": "Una caída excepcional del servicio anterior al cierre origina una reclamación judicial. Los abogados consideran probable el pago de una indemnización en seis meses y lo estiman en 2.000 €. Usa gasto excepcional y provisión a corto plazo, sin actualización ni IVA.",
+      "pista": "Existe una obligación probable con importe estimado. No se ha producido todavía el pago.",
+      "asientos": [
+        {
+          "titulo": "Provisión por responsabilidades",
+          "debe": {
+            "678": 2000
+          },
+          "haber": {
+            "5292": 2000
+          },
+          "explicacion": "Se estima un gasto excepcional de 2.000 € y una obligación a corto plazo por el mismo importe. No se utiliza la cuenta bancaria."
+        }
+      ]
+    },
+    {
+      "tema": "06 · Ajustes a 31 de diciembre",
+      "titulo": "Amortización del inmovilizado",
+      "enunciado": "Aplica el método lineal por meses y valor residual cero. Los servidores de 12.000 € están en uso desde el 1 de enero y duran cuatro años. La licencia de 6.000 € se utiliza desde el 1 de abril y dura tres años.",
+      "pista": "Distingue amortización material e intangible. La licencia solo se ha usado nueve meses.",
+      "asientos": [
+        {
+          "titulo": "Servidores",
+          "debe": {
+            "681": 3000
+          },
+          "haber": {
+            "2817": 3000
+          },
+          "explicacion": "12.000 ÷ 4 = 3.000 €. El valor neto de los equipos queda en 9.000 €."
+        },
+        {
+          "titulo": "Aplicaciones informáticas",
+          "debe": {
+            "680": 1500
+          },
+          "haber": {
+            "2806": 1500
+          },
+          "explicacion": "6.000 ÷ 3 × 9/12 = 1.500 €. El valor neto de la aplicación queda en 4.500 €."
+        }
+      ]
+    },
+    {
+      "tema": "07 · Sociedades y cierre",
+      "titulo": "Impuesto corriente y diferido",
+      "enunciado": "Calcula el resultado antes de impuestos con 103.000 € de ingresos, 46.800 € de personal, 8.200 € de servicios exteriores, 2.000 € de gasto excepcional, 4.500 € de amortizaciones y 800 € de intereses. Para este supuesto aplica el 25 %. La provisión de 2.000 € solo será deducible cuando se pague. Se prevén beneficios fiscales suficientes para recuperar el activo diferido. No hay más ajustes. Descuenta tres pagos de 500 € y deja la cuota pendiente de pago en 20X6.",
+      "pista": "Suma al beneficio contable la provisión temporalmente no deducible. Los anticipos reducen la deuda, no el gasto corriente.",
+      "asientos": [
+        {
+          "titulo": "Impuesto corriente y anticipos",
+          "debe": {
+            "6300": 10675
+          },
+          "haber": {
+            "473": 1500,
+            "4752": 9175
+          },
+          "explicacion": "Beneficio antes de impuestos = 103.000 − 62.300 = 40.700 €. Base fiscal = 40.700 + 2.000 = 42.700 €. La cuota de 10.675 € se reduce en 1.500 € ya anticipados. Quedan 9.175 € a pagar."
+        },
+        {
+          "titulo": "Efecto fiscal de la provisión",
+          "debe": {
+            "4740": 500
+          },
+          "haber": {
+            "6301": 500
+          },
+          "explicacion": "La diferencia temporaria deducible genera un activo de 2.000 × 25 % = 500 €. El ingreso por impuesto diferido reduce el gasto fiscal neto a 10.175 €."
+        }
+      ]
+    },
+    {
+      "tema": "07 · Sociedades y cierre",
+      "titulo": "Regularización de ingresos y gastos",
+      "fase": "regularizacion",
+      "enunciado": "Cierra las cuentas de gestión contra la 129. Saldos deudores en euros: 625 por 1.200, 629 por 7.000, 640 por 36.000, 642 por 10.800, 662 por 800, 678 por 2.000, 680 por 1.500, 681 por 3.000 y 6300 por 10.675. Saldos acreedores: 705 por 103.000 y 6301 por 500. Añade las filas que necesites.",
+      "pista": "Cancela los saldos deudores abonándolos y los acreedores cargándolos. La diferencia queda en la 129.",
+      "asientos": [
+        {
+          "titulo": "Saldos deudores",
+          "debe": {
+            "129": 72975
+          },
+          "haber": {
+            "625": 1200,
+            "629": 7000,
+            "640": 36000,
+            "642": 10800,
+            "662": 800,
+            "678": 2000,
+            "680": 1500,
+            "681": 3000,
+            "6300": 10675
+          },
+          "explicacion": "Los gastos de 62.300 € y el impuesto corriente de 10.675 € suman 72.975 €."
+        },
+        {
+          "titulo": "Saldos acreedores",
+          "debe": {
+            "705": 103000,
+            "6301": 500
+          },
+          "haber": {
+            "129": 103500
+          },
+          "explicacion": "La prestación de servicios y el impuesto diferido suman 103.500 €. La 129 queda con saldo acreedor de 30.525 €, beneficio del año."
+        }
+      ]
+    },
+    {
+      "tema": "07 · Sociedades y cierre",
+      "titulo": "Asiento de cierre",
+      "fase": "cierre",
+      "enunciado": "Cancela los saldos patrimoniales a 31 de diciembre en un único asiento. Saldos deudores en euros: 206 por 6.000, 217 por 12.000, 430 por 7.260, 4740 por 500, 480 por 1.200 y 572 por 113.900. Saldos acreedores: 100 por 60.000, 129 por 30.525, 170 por 10.000, 2806 por 1.500, 2817 por 3.000, 4109 por 1.000, 4750 por 9.660, 4752 por 9.175, 485 por 9.000, 5200 por 5.000 y 5292 por 2.000. Añade filas para completar el asiento. Conserva los saldos previos para el balance.",
+      "pista": "El asiento de cierre invierte los saldos. Las amortizaciones acumuladas se cancelan en el Debe.",
+      "asientos": [
+        {
+          "titulo": "31/12 · Cierre patrimonial",
+          "debe": {
+            "100": 60000,
+            "129": 30525,
+            "170": 10000,
+            "485": 9000,
+            "2806": 1500,
+            "2817": 3000,
+            "4109": 1000,
+            "4750": 9660,
+            "4752": 9175,
+            "5200": 5000,
+            "5292": 2000
+          },
+          "haber": {
+            "206": 6000,
+            "217": 12000,
+            "430": 7260,
+            "480": 1200,
+            "572": 113900,
+            "4740": 500
+          },
+          "explicacion": "Cada lado suma 140.360 €. El balance presenta el inmovilizado neto de 4.500 € de amortización acumulada, por eso su total es menor."
+        }
+      ]
+    },
+    {
+      "tipo": "pyg",
+      "tema": "08 · Cuentas anuales · PGC abreviado",
+      "titulo": "Cuenta de pérdidas y ganancias",
+      "periodo": "BI-Central, S.L. · Ejercicio 20X5",
+      "enunciado": "Prepara la PyG antes de regularizar las cuentas. BI-Central ha devengado 103.000 € en cuotas. Los salarios suman 36.000 €, la Seguridad Social empresarial 10.800 €, los seguros 1.200 € y la nube 7.000 €. Las amortizaciones son 1.500 € y 3.000 €. Presenta la indemnización excepcional de 2.000 € en «Otros resultados». Los intereses ascienden a 800 €. El impuesto corriente es de 10.675 € y el ingreso por impuesto diferido es de 500 €.",
+      "pista": "Agrupa salarios y cotizaciones. Suma el seguro y el alojamiento como servicios exteriores. Resta el ingreso fiscal diferido al gasto corriente antes de aplicar el signo negativo.",
+      "partidas": {
+        "ventas": 103000,
+        "personal": -46800,
+        "otrosGastos": -8200,
+        "amortizacion": -4500,
+        "otrosResultados": -2000,
+        "gastosFin": -800,
+        "impuesto": -10175
+      },
+      "explicacion": "Personal = 36.000 + 10.800 = 46.800 €. Servicios exteriores = 1.200 + 7.000 = 8.200 €. La amortización suma 4.500 €. Con la indemnización, el resultado de explotación es 41.500 €. Restamos 800 € de intereses y 10.175 € de impuesto neto (10.675 − 500). El beneficio de 30.525 € pasa al patrimonio neto del balance."
+    },
+    {
+      "tipo": "balance",
+      "tema": "08 · Cuentas anuales · PGC abreviado",
+      "titulo": "Balance de situación",
+      "periodo": "BI-Central, S.L. · 31/12/20X5",
+      "enunciado": "Clasifica los saldos tras la regularización y antes del cierre. El software costó 6.000 € y los equipos 12.000 €, con amortizaciones acumuladas de 1.500 € y 3.000 € respectivamente. Activo fiscal diferido 500 €, clientes 7.260 €, seguro anticipado 1.200 € y banco 113.900 €. Capital escriturado 60.000 € y beneficio 30.525 €. Préstamo bancario de 10.000 € a largo y 5.000 € a corto plazo. Provisión a corto 2.000 €, servicio pendiente de factura 1.000 €, IVA a pagar 9.660 €, sociedades a pagar 9.175 € y cuotas SaaS de 20X6 cobradas por adelantado 9.000 €.",
+      "pista": "El impuesto diferido es un activo no corriente. El seguro y las cuotas anticipadas se sitúan en lados opuestos del balance. Agrupa la deuda por servicios y las deudas fiscales en otros acreedores.",
+      "partidas": {
+        "intangible": 4500,
+        "material": 9000,
+        "fiscal": 500,
+        "clientes": 7260,
+        "anticipoActivo": 1200,
+        "efectivo": 113900,
+        "escriturado": 60000,
+        "resultado": 30525,
+        "bancoLP": 10000,
+        "provCP": 2000,
+        "bancoCP": 5000,
+        "otrosAcreedores": 19835,
+        "anticipoPasivo": 9000
+      },
+      "explicacion": "El software y los equipos figuran por 4.500 € y 9.000 € netos. El activo no corriente suma 14.000 € y el corriente 122.360 €. Otros acreedores incluye 1.000 + 9.660 + 9.175 = 19.835 €. El patrimonio neto de 90.525 €, el pasivo no corriente de 10.000 € y el corriente de 35.835 € financian los 136.360 € del activo."
+    }
+  ]
+}
