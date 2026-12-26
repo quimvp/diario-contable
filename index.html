@@ -155,9 +155,36 @@ body{background:var(--page)}
 .pgTools p{font-size:14px;padding:4px 16px 14px;margin:0;max-height:34vh;overflow:auto}
 .pg input{scroll-margin-top:90px}
 @media(max-width:570px){.pgTools .bar h2 svg{display:none}.pgTools .bar h2{font-size:14px}.pgTools button{font-size:12px;padding:6px}}
+/* El Mayor comparte los colores personalizados de las acciones principales. */
+#ledger{width:930px;max-width:96vw;padding:0 20px 20px;max-height:92dvh}
+#ledger form{position:sticky;top:0;background:white;z-index:2;padding:12px 0}
+#ledgerName{font-weight:600;color:var(--green)}
+.ledgerFilters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.ledgerFilters label{font-size:13px;font-weight:600}
+.ledgerFilters input,.ledgerFilters select{margin:4px 0 0;height:41px}
+#ledger p{font-size:14px;margin:10px 0}
+.ledgerLine{display:grid;grid-template-columns:2fr repeat(3,1fr);align-items:center;gap:7px;padding:12px 8px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.ledgerLine>:first-child{text-align:left}
+.ledgerHead{background:var(--accent);color:var(--accent-ink);position:sticky;top:66px;z-index:1}
+.ledgerTotal{background:#edf4f5;font-weight:bold}
+#ledger summary{cursor:pointer;list-style:none}
+#ledger summary:hover,details[open] summary{background:#edf4f5}
+#ledger summary span:first-child:before{content:"▸ ";color:var(--green)}
+#ledger details[open] summary span:first-child:before{content:"▾ "}
+.movement{font-size:13px;background:#f8fafb}
+#ledgerButton{padding:5px 9px}
+#blockNotice{display:block;color:var(--green)}
+@media(max-width:680px){
+ #ledger{padding-inline:10px}
+ .ledgerFilters{grid-template-columns:1fr;gap:6px}
+ .ledgerLine{grid-template-columns:repeat(3,1fr);padding:10px 3px;font-size:12px;gap:4px}
+ .ledgerLine>:first-child{grid-column:1/-1;font-weight:600;font-size:13px}
+ .ledgerHead>:first-child{display:none}
+ .pgTools .bar{flex-wrap:wrap}
+}
 </style>
 <body>
-<header><nav><div class="brand"><button id="brandMenu" aria-label="Menú principal" title="Menú principal" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button><button id="paletteItem" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20c4 0-2-6 3-6h3c7 0 5-14-6-14Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></svg>Paleta de colores</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
+<header><nav><div class="brand"><button id="brandMenu" aria-label="Menú principal" title="Menú principal" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button><button id="ledgerMenu" data-icon="book" aria-haspopup="dialog">Libro Mayor</button><button id="paletteItem" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20c4 0-2-6 3-6h3c7 0 5-14-6-14Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></svg>Paleta de colores</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
 <!-- Vista previa local. Cancelar o pulsar Escape conserva la paleta anterior. -->
 <dialog id="palette" aria-labelledby="paletteTitle">
  <div class="flex"><h2 id="paletteTitle">Paleta de colores</h2><button class="plain" aria-label="Cerrar sin guardar" onclick="$('palette').close()">✕</button></div>
@@ -171,7 +198,7 @@ body{background:var(--page)}
  <div class="actions"><button id="restoreColors" class="link">Restablecer</button><button onclick="$('palette').close()">Cancelar</button><button id="saveColors" class="primary">Guardar</button></div>
 </dialog>
 <main>
-<aside><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div><button id="showSummary" class="link">Ver resultados</button></div><div id="list"></div></aside>
+<aside><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><small role="status" id="blockNotice"></small><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div><button id="showSummary" class="link">Ver resultados</button></div><div id="list"></div></aside>
 <section>
 <div class="hero"><div style="flex:1"><div class="tag" id="tag"></div><h1 id="title"></h1><p id="question"></p></div>
 <!-- Ilustración vectorial de una factura y mercancías -->
@@ -183,7 +210,7 @@ body{background:var(--page)}
 <path d="M14 78l50-22 52 21v49l-50 22-52-22z" fill="#ffda91"/><path d="M66 100l50-23v49l-50 22z" fill="#eaa95b"/><path d="M14 78l52 22m-32-31 52 22v18l12-5V85L46 64z" fill="#fff0c8"/><path d="M25 111l14 6m-14 0 8 4"/>
 <circle cx="155" cy="119" r="25" fill="#008975"/><path d="M144 119l8 8 15-17" stroke="white" stroke-width="5" fill="none"/>
 <path d="M42 25v14m-7-7h14m132 40v10m-5-5h10" stroke="#008975"/></g></svg></div>
-<div class="session"><span>Tiempo <b id="elapsed"></b></span><button id="pauseClock" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor"><rect x="2" y="1" width="4" height="12" rx="1"/><rect x="8" y="1" width="4" height="12" rx="1"/></svg>Pausar</button><span>Intentos <b id="attempts"></b></span><span>Pista · <b id="hintUsed"></b></span><button id="repeat" hidden>Practicar de nuevo</button></div>
+<div class="session"><span>Tiempo <b id="elapsed"></b></span><button id="pauseClock" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor"><rect x="2" y="1" width="4" height="12" rx="1"/><rect x="8" y="1" width="4" height="12" rx="1"/></svg>Pausar</button><span>Intentos <b id="attempts"></b></span><span>Pista · <b id="hintUsed"></b></span><button id="ledgerButton" data-icon="book" aria-haspopup="dialog">Libro Mayor</button><button id="repeat" hidden>Practicar de nuevo</button></div>
 <dialog id="breakDialog" aria-labelledby="breakTitle" aria-describedby="breakNote">
  <h2 id="breakTitle">Ejercicio en pausa</h2>
  <strong id="breakTime"></strong>
@@ -206,12 +233,13 @@ body{background:var(--page)}
  <p>En el menú superior izquierdo, abre «Paleta de colores» y pulsa una muestra para personalizarla. «Guardar» conserva la selección en este navegador. Para recuperar los colores originales, pulsa «Restablecer» y después «Guardar». El tiempo se detiene mientras editas la paleta.</p>
  <h3>2. Cómo responder a cada ejercicio</h3>
  <ol>
- <li><b>Elige un bloque y un ejercicio.</b> En el móvil, pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar otros ejercicios en JSON.</li>
+ <li><b>Elige un bloque y un ejercicio.</b> En el móvil, pulsa «Ver lista». Con «Subir bloque» puedes descargar una plantilla e importar otros ejercicios en JSON. Al subir un bloque con el mismo nombre se actualiza en este navegador. Se conservan las respuestas y notas de los ejercicios con el mismo título, enunciado y solución.</li>
  <li><b>Lee el enunciado.</b> Identifica la operación, los importes y el IVA. Si se piden varios asientos, completa cada plantilla por separado.</li>
  <li><b>Busca cada cuenta</b> por código o nombre. Dedica una fila a cada apunte. Introduce un importe positivo en una sola columna, Debe o Haber. Usa la coma para los céntimos. Puedes añadir filas o dejarlas vacías.</li>
  <li><b>Comprueba los totales.</b> La diferencia debe ser cero. Para hacer cálculos, pulsa la calculadora de la barra del asiento. Por ejemplo, 200 × 21 % = 42. La tecla C reinicia la calculadora y Esc la cierra. Si necesitas orientación, pulsa «Pista».</li>
  <li><b>Pulsa «Validar asiento».</b> Se revisan las cuentas, la columna y los importes en cualquier orden. Si hay errores, lee la explicación, corrige los apuntes y vuelve a validar. Cuando aciertes, puedes seguir con otro ejercicio o practicar de nuevo.</li>
  </ol>
+ <p><b>Libro Mayor.</b> Abre «Libro Mayor» junto al cronómetro o en el menú. Busca una cuenta y despliega sus movimientos. Se incluye una sola vez cada ejercicio de diario completado correctamente, en el orden del bloque. En «Mayor» dentro de las plantillas, la PyG excluye regularización y cierre, y el balance excluye el cierre. La consulta pausa el reloj. Los ejercicios independientes de un bloque también se acumulan aunque no pertenezcan a un mismo ciclo.</p>
  <p><b>Cuentas anuales.</b> Si el bloque incluye una PyG o un balance, rellena las partidas del modelo abreviado del PGC. En la PyG usa el signo menos para los gastos. En el balance resta la amortización acumulada del coste de cada activo. Deja en blanco las partidas sin saldo. Los subtotales son automáticos. Pulsa «Datos» en la barra de la plantilla para consultar el enunciado sin perder tu posición. Pulsa «Validar PyG» o «Validar balance» para comprobar cada partida y consultar la solución. Los colores de los totales siguen la paleta de botones.</p>
  <h3>3. Cómo se calcula la puntuación final</h3>
  <p>Cada ejercicio parte de <b>100 puntos</b>. El máximo que puedes obtener se ajusta según estos criterios.</p>
@@ -233,7 +261,20 @@ body{background:var(--page)}
 <div class="flex"><h2 id="calcTitle">Calculadora</h2><button class="plain" aria-label="Cerrar calculadora" onclick="calc.close()">✕</button></div>
 <div id="screen"><small id="pending"></small><output id="result">0</output></div><div id="keys"></div>
 </dialog>
+<!-- Mayor acumulado del bloque y consulta de movimientos por cuenta -->
+<dialog id="ledger" aria-labelledby="ledgerTitle">
+ <form method="dialog" class="flex"><h2 id="ledgerTitle">Libro Mayor</h2><button autofocus>Cerrar</button></form>
+ <div id="ledgerName"></div>
+ <div class="ledgerFilters"><label>Movimientos<select id="cut"><option value="all">Todos, incluido el cierre</option><option value="pyg">PyG · Antes de regularizar</option><option value="balance">Balance · Antes del cierre</option></select></label>
+ <label>Buscar cuenta<input type="search" id="ledgerSearch" placeholder="Código o nombre"></label></div>
+ <small id="ledgerInfo"></small>
+ <p>Selecciona una cuenta para ver sus movimientos y el saldo acumulado.</p>
+ <div class="ledgerLine ledgerHead"><span>Cuenta</span><span>Debe</span><span>Haber</span><span>Saldo</span></div>
+ <div id="ledgerRows"></div>
+</dialog>
 <dialog id="importer"><h2>Subir bloque</h2>
+<details><summary>Cómo indicar las fases del Libro Mayor</summary><p>En el ejercicio o en cada asiento, puedes añadir el campo «fase» con «diario», «regularizacion» o «cierre». Así podrás consultar los saldos previos a cada fase. Sin ese campo, el Mayor reconoce la regularización por la cuenta 129 con gastos o ingresos y el cierre por el título «Asiento de cierre».</p></details>
+<p><b>Si el nombre del bloque coincide, se actualizará en este navegador.</b> Solo conservarás los resultados y borradores de los ejercicios que sigan iguales. Usa otro nombre para mantener ambas versiones.</p>
 <p>Descarga el ejemplo y edítalo en un editor de texto. Cambia el nombre y copia el ejercicio las veces que necesites. Puedes incluir varios asientos por ejercicio. Los bloques con cuentas anuales admiten también los tipos «balance» y «pyg» con período, partidas y explicación.</p>
 <button id="template">Descargar plantilla JSON</button>
 <p>Indica los importes positivos con punto decimal. Agrupa los apuntes por cuenta en «debe» y «haber». Añade en «cuentas» los códigos nuevos y sus nombres.</p>
@@ -304,30 +345,33 @@ const library=[
  {nombre:'Exercicis 5 · Repàs de tot',items:repas,topics:repas.map((_,i)=>['1 · Compres','2 · Vendes','3 · Envasos i embalatges','4 · Bestretes'][Math.floor(i/4)]),key:'diario.repas5'}
 ]
 const catalog={...names}
-let active,cases,current=0,done,drafts,selected
+let active,cases,current=0,done,drafts
+function loadProgress(block){
+ if(!block.practice){
+  let state
+  try{state=JSON.parse(localStorage.getItem(block.key+'.scores'))}catch{}
+  block.practice=state?.practice||{}
+  block.drafts=state?.drafts||{}
+  // Al recargar, vuelve al ejercicio interrumpido si se guardó una pausa manual.
+  if(Number.isInteger(state?.pausedAt)&&block.items[state.pausedAt])block.last=state.pausedAt
+ }
+ if(!block.done){
+  let saved=[]
+  try{saved=JSON.parse(localStorage.getItem(block.key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<block.items.length)}catch{}
+  block.done=new Set(saved)
+ }
+}
 function switchBlock(index){
+ $('blockNotice').textContent=""
  if(active){
   active.last=current
   pause()
   $('entries').replaceChildren()
  }
- selected=index
  active=library[index]
  cases=active.items
- if(!active.practice){
-  let state
-  try{state=JSON.parse(localStorage.getItem(active.key+'.scores'))}catch{}
-  active.practice=state?.practice||{}
-  active.drafts=state?.drafts||{}
-  // Al recargar, vuelve al ejercicio interrumpido si se guardó una pausa manual.
-  if(Number.isInteger(state?.pausedAt)&&cases[state.pausedAt])active.last=state.pausedAt
- }
+ loadProgress(active)
  drafts=active.drafts
- if(!active.done){
-  let saved=[]
-  try{saved=JSON.parse(localStorage.getItem(active.key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<cases.length)}catch{}
-  active.done=new Set(saved)
- }
  done=active.done
  names={...catalog,...active.extra}
  $('accounts').replaceChildren(...Object.keys(names).sort().map(c=>new Option(label(c),label(c))))
@@ -481,8 +525,9 @@ function drawStatement(pg){
   return '<tr class="'+cls+'"><th scope="row">'+label+'</th><td>'+(sum?'<output id="sum-'+k+'"></output>':'<input data-line="'+k+'" aria-label="'+label+'" autocomplete="off" placeholder="0,00" inputmode="'+(balance?'decimal':'text')+'">')+'</td></tr>'
  }).join('')
  $('validate').lastChild.textContent=balance?'Validar balance':'Validar PyG'
- $('entries').innerHTML='<article class="pg"><div class="pgTools"><div class="bar flex"><h2>'+icon('grid')+(balance?'Balance de situación':'Pérdidas y ganancias')+'</h2><div class="flex"><button id="pgData" aria-expanded="false" aria-controls="pgSource">Datos</button><button class="calcButton" aria-label="Abrir calculadora" title="Calculadora">'+icon('calculator')+'</button></div></div><p id="pgSource" hidden></p></div><div class="pgIntro"><b>PGC abreviado · '+pg.period+'</b><br>'+(balance?'Introduce valores netos. Separa los vencimientos a corto y largo plazo.':'Escribe los ingresos en positivo y los gastos en negativo, por ejemplo −800.')+' Deja en blanco las partidas sin saldo. Los subtotales se calculan solos.</div><table><thead><tr><th>Partida</th><th>Importe (€)</th></tr></thead><tbody>'+rows+'</tbody></table><div class="diff flex"><span>'+(balance?'Diferencia entre activo y financiación':'Resultado del ejercicio')+'</span><strong id="pgCheck"></strong></div></article>'
+ $('entries').innerHTML='<article class="pg"><div class="pgTools"><div class="bar flex"><h2>'+icon('grid')+(balance?'Balance de situación':'Pérdidas y ganancias')+'</h2><div class="flex"><button id="pgLedger" aria-haspopup="dialog">Mayor</button><button id="pgData" aria-expanded="false" aria-controls="pgSource">Datos</button><button class="calcButton" aria-label="Abrir calculadora" title="Calculadora">'+icon('calculator')+'</button></div></div><p id="pgSource" hidden></p></div><div class="pgIntro"><b>PGC abreviado · '+pg.period+'</b><br>'+(balance?'Introduce valores netos. Separa los vencimientos a corto y largo plazo.':'Escribe los ingresos en positivo y los gastos en negativo, por ejemplo −800.')+' Deja en blanco las partidas sin saldo. Los subtotales se calculan solos.</div><table><thead><tr><th>Partida</th><th>Importe (€)</th></tr></thead><tbody>'+rows+'</tbody></table><div class="diff flex"><span>'+(balance?'Diferencia entre activo y financiación':'Resultado del ejercicio')+'</span><strong id="pgCheck"></strong></div></article>'
  // Mantiene el enunciado al alcance mientras se recorren las partidas.
+ $('pgLedger').onclick=openLedger
  $('pgSource').textContent=cases[current][1]
  $('pgData').onclick=()=>{
   $('pgSource').hidden=!$('pgSource').hidden
@@ -542,6 +587,7 @@ function parseBlock(data,key){
   topics.push(required(e.tema??'Práctica','el tema'+ref))
   return [required(e.titulo,'el título'+ref),required(e.enunciado,'el enunciado'+ref),required(e.pista,'la pista'+ref),...e.asientos.map((a,j)=>{
    const where=' en el asiento '+(j+1)+ref+'.'
+   if(!['diario','regularizacion','cierre'].includes(a?.fase??e.fase??'diario'))throw Error('Fase no válida'+where)
    let balance=0
    const model={}
    for(const [side,sign] of [['debe',1],['haber',-1]]){
@@ -556,21 +602,67 @@ function parseBlock(data,key){
     }
    }
    if(balance)throw Error('El Debe y el Haber no cuadran'+where)
-   return [escapeHtml(a.titulo||'Asiento '+(j+1)),model,escapeHtml(required(a.explicacion,'la explicación'+where))]
+   return [escapeHtml(a.titulo||'Asiento '+(j+1)),model,escapeHtml(required(a.explicacion,'la explicación'+where)),a.fase??e.fase]
   })]
  })
  return {nombre,items,topics,key,extra}
 }
 // Importación y descarga de archivos JSON sin conexión.
+// Actualización local por nombre. Reconoce ejercicios reordenados por enunciado y solución.
+const blockName=name=>name.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('es')
+function signature(item){
+ return JSON.stringify([item[0],item[1],item.pg?[item.pg.type,item.pg.period,item.pg.solution]:item.slice(3).map(([,model])=>model)])
+}
 function importBlock(data){
- const key='diario.custom.'+crypto.randomUUID()
- const block=parseBlock(data,key)
- if(library.some(b=>b.nombre.toLowerCase()===block.nombre.toLowerCase()))throw Error('Ya existe ese bloque. Cambia el nombre en el archivo para añadir otra versión.')
- try{localStorage.setItem(key+'.data',JSON.stringify(data))}
- catch{throw Error('No se pudo guardar el bloque. Comprueba el espacio y los permisos del navegador.')}
- library.push(block)
+ const block=parseBlock(data,'diario.custom.'+crypto.randomUUID())
+ const index=library.findIndex(b=>blockName(b.nombre)===blockName(block.nombre))
+ const previous=library[index]
+ if(previous){
+  block.key=previous.key
+  if(previous===active){previous.last=current;pause()}
+  loadProgress(previous)
+  const matches=new Map()
+  previous.items.forEach((item,i)=>{
+   const sig=signature(item)
+   if(!matches.has(sig))matches.set(sig,[])
+   matches.get(sig).push(i)
+  })
+  block.drafts={}
+  block.practice={}
+  block.done=new Set()
+  block.items.forEach((item,i)=>{
+   const old=matches.get(signature(item))?.shift()
+   if(old===undefined)return
+   if(previous.done.has(old))block.done.add(i)
+   if(previous.drafts[old])block.drafts[i]=previous.drafts[old]
+   if(previous.practice[old])block.practice[i]=previous.practice[old]
+   if(old===previous.last)block.last=i
+  })
+  if(!block.items[block.last])block.last=Math.max(0,block.items.findIndex((_,i)=>!block.done.has(i)))
+ }
+ // Valida antes de sustituir y restaura la versión anterior si falta espacio.
+ const key=block.key
+ const writes=[[key+'.data',JSON.stringify(data)]]
+ if(previous)writes.push([key,JSON.stringify([...block.done])],[key+'.scores',JSON.stringify({practice:block.practice,drafts:block.drafts,pausedAt:block.practice[block.last]?.paused?block.last:null})])
+ const undo=[]
+ try{
+  for(const [k,value] of writes){
+   const old=localStorage.getItem(k)
+   localStorage.setItem(k,value)
+   undo.push([k,old])
+  }
+ }catch{
+  for(const [k,v] of undo.reverse())if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)
+  resume()
+  throw Error('No se pudo guardar el bloque. Comprueba el espacio y los permisos del navegador.')
+ }
+ if(previous){
+  library[index]=block
+  if(previous===active){active=null;$('entries').replaceChildren()}
+ }else library.push(block)
  refreshPicker()
- switchBlock(library.length-1)
+ switchBlock(previous?index:library.length-1)
+ $('blockNotice').textContent=previous?'Bloque actualizado. Se conservan '+done.size+' ejercicios completados.':'Bloque añadido.'
 }
 $('upload').onclick=()=>{$('message').textContent='';$('importer').showModal()}
 $('file').onchange=async e=>{
@@ -590,6 +682,65 @@ $('template').onclick=()=>{
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
+// Reconstrucción del Mayor desde los ejercicios correctos, en el orden del bloque.
+// Las repeticiones no duplican movimientos. Las plantillas de estados no son asientos.
+function ledgerFor(view){
+ const accounts=new Map()
+ let posted=0,pending=0
+ cases.forEach((item,index)=>{
+  if(item.pg)return
+  const entries=item.slice(3).filter(([,model,,phase])=>{
+   const codes=Object.keys(model)
+   const kind=phase||(model[129]&&codes.some(c=>/^[67]/.test(c))?'regularizacion':
+    /^(asiento de )?cierre( patrimonial| contable| del ejercicio)?$/i.test(item[0].trim())?'cierre':'diario')
+   return view==='all'||(kind!=='cierre'&&(view!=='pyg'||kind!=='regularizacion'))
+  })
+  if(!done.has(index)){pending+=entries.length;return}
+  for(const [title,model] of entries){
+   posted++
+   for(const [code,value] of Object.entries(model)){
+    if(!accounts.has(code))accounts.set(code,{debit:0,credit:0,moves:[]})
+    const row=accounts.get(code),n=Math.round(value*100)
+    row.debit+=Math.max(n,0)
+    row.credit+=Math.max(-n,0)
+    row.moves.push({text:(index+1)+'. '+escapeHtml(item[0])+(title?' · '+title:''),n,balance:row.debit-row.credit})
+   }
+  }
+ })
+ return {accounts,posted,pending}
+}
+const ledgerAmount=n=>n?euros(Math.abs(n)):'—'
+const ledgerBalance=n=>n?ledgerAmount(n)+(n>0?' D':' H'):'0,00 €'
+function renderLedger(){
+ const {accounts,posted,pending}=ledgerFor($('cut').value)
+ const query=$('ledgerSearch').value.trim().toLowerCase()
+ let debit=0,credit=0,rows=''
+ for(const code of [...accounts.keys()].sort()){
+  if(!label(code).toLowerCase().includes(query))continue
+  const a=accounts.get(code)
+  debit+=a.debit
+  credit+=a.credit
+  rows+='<details><summary class="ledgerLine"><span>'+label(code)+'</span><span>'+ledgerAmount(a.debit)+'</span><span>'+ledgerAmount(a.credit)+'</span><strong>'+ledgerBalance(a.debit-a.credit)+'</strong></summary>'+
+    a.moves.map(m=>'<div class="ledgerLine movement"><span>'+m.text+'</span><span>'+ledgerAmount(m.n>0?m.n:0)+'</span><span>'+ledgerAmount(m.n<0?m.n:0)+'</span><span>'+ledgerBalance(m.balance)+'</span></div>').join('')+'</details>'
+ }
+ $('ledgerInfo').textContent=posted+' asientos registrados · '+pending+' pendientes en esta vista. D = deudor · H = acreedor.'
+ $('ledgerRows').innerHTML=rows?rows+'<div class="ledgerLine ledgerTotal"><span>'+(query?'Selección':'Total')+'</span><span>'+euros(debit)+'</span><span>'+euros(credit)+'</span><span>'+ledgerBalance(debit-credit)+'</span></div>':
+ '<p>'+(posted?'No hay cuentas que coincidan con la búsqueda.':'Cuando resuelvas correctamente un ejercicio del diario, verás sus movimientos aquí.')+'</p>'
+}
+function openLedger(){
+ if(!$('helpMenu').hidden){$('brandMenu').focus();toggleHelpMenu(false)}
+ pause()
+ $('ledgerName').textContent=active.nombre
+ $('ledgerSearch').value=''
+ $('cut').value=statement()?.type||'all'
+ renderLedger()
+ $('ledger').showModal()
+ $('ledger').scrollTop=0
+}
+$('ledgerMenu').onclick=$('ledgerButton').onclick=openLedger
+$('cut').onchange=renderLedger
+$('ledgerSearch').oninput=renderLedger
+
 const groups=()=>cases[current].slice(3)
 // Seguimiento por bloque. El reloj corre únicamente durante la práctica visible.
 let since=null
@@ -607,7 +758,7 @@ function pause(){
  checkpoint();since=null;saveDraft();persist()
 }
 function resume(){
- if(!document.hidden&&!$('summary').open&&!$('help').open&&!$('palette').open&&!timing().paused&&!timing().finished&&since===null)since=performance.now()
+ if(!document.hidden&&!$('ledger').open&&!$('summary').open&&!$('help').open&&!$('palette').open&&!timing().paused&&!timing().finished&&since===null)since=performance.now()
 }
 // La pausa manual prevalece sobre la reanudación automática al volver a la pestaña.
 function showBreak(){
@@ -648,7 +799,7 @@ setInterval(()=>{
 window.addEventListener('pagehide',pause)
 window.addEventListener('pageshow',resume)
 document.addEventListener('visibilitychange',()=>document.hidden?pause():resume())
-for(const id of ['help','summary'])$(id).addEventListener('close',resume)
+for(const id of ['help','summary','ledger'])$(id).addEventListener('close',resume)
 // Las penalizaciones se limitan para premiar que se complete la práctica.
 function grade(t,right,total,extra){
  const retries=Math.min(30,(t.tries-1)*10)
@@ -717,8 +868,8 @@ function openCase(i){
  menu()
  $('tag').textContent='Ejercicio '+String(i+1).padStart(2,'0')+' / '+active.topics[i]
  $('title').textContent=cases[i][0]
- if(selected===0)$('question').innerHTML=cases[i][1]
- else $('question').textContent=cases[i][1]+(selected===1?' IVA aplicable del 21 %.':'')
+ if(active.items===basics)$('question').innerHTML=cases[i][1]
+ else $('question').textContent=cases[i][1]+(active.items===repas?' IVA aplicable del 21 %.':'')
  if(innerWidth>810){
   const btn=$('list').querySelector('.active'),aside=$('list')
   if(i===0)aside.scrollTop=0
@@ -829,7 +980,7 @@ function validate(restoring=false){
  const card=report(t,counts.right,counts.total,counts.extra,ok)
  if(ok){
   since=null
-  $('entries').querySelectorAll('input,button:not(.calcButton):not(#pgData)').forEach(el=>el.disabled=true)
+  $('entries').querySelectorAll('input,button:not(.calcButton):not(#pgData):not(#pgLedger)').forEach(el=>el.disabled=true)
  }
  indicators()
  $('validate').disabled=true
@@ -1000,6 +1151,10 @@ $('mobile').onclick=()=>{
 // Recupera solo los bloques válidos, sin perder el progreso de la primera versión.
 let initial=0
 try{
+ for(const [index,b] of library.entries()){
+  const raw=localStorage.getItem(b.key+'.data')
+  if(raw)try{library[index]=parseBlock(JSON.parse(raw),b.key)}catch{}
+ }
  for(const k of Object.keys(localStorage).filter(k=>k.startsWith('diario.custom.')&&k.endsWith('.data'))){
   try{library.push(parseBlock(JSON.parse(localStorage[k]),k.slice(0,-5)))}catch{}
  }
