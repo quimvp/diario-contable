@@ -197,6 +197,16 @@ body{background:var(--page)}
 #publish{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}
 #studentError{color:#a63619}
 @media(max-width:810px){#studentButton{margin-bottom:5px}.quickReports{margin-top:6px}.progress{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.progress>.flex,.progress>.track{grid-column:1/-1}#showSummary{align-self:center}}
+/* Acceso y estado del guardado de cada alumno. */
+#cloudPanel fieldset{padding:0;border:0;margin:12px 0}
+#cloudPanel legend{font-weight:600;margin-bottom:12px}
+#loginFields input:not([type=checkbox]){margin:5px 0 12px}
+#loginFields .primary{margin:0}
+.copyLine{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin:6px 0 16px}
+#copyLocal{width:auto}
+#syncInfo{display:block;color:var(--green)}
+#syncInfo:not(:empty){margin-bottom:8px}
+#cloudPanel{border-bottom:1px solid var(--line)}
 </style>
 <body>
 <header><nav><div class="brand"><button id="brandMenu" aria-label="Menú principal" title="Menú principal" aria-expanded="false" aria-controls="helpMenu"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#007967"/><path d="M10 9h18v20H10zM15 9v20m4-14h5m-5 5h5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div id="helpMenu" hidden><button id="helpItem" data-icon="book" aria-haspopup="dialog">Ayuda</button><button id="ledgerMenu" data-icon="book" aria-haspopup="dialog">Libro Mayor</button><button data-icon="grid" data-report="balance" aria-haspopup="dialog">Balance</button><button data-icon="grid" data-report="pyg" aria-haspopup="dialog">PyG</button><button id="paletteItem" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20c4 0-2-6 3-6h3c7 0 5-14-6-14Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></svg>Paleta de colores</button></div>Diario<span>Contable</span></div><button id="guide" data-icon="book">Cómo practicar</button></nav></header>
@@ -213,7 +223,7 @@ body{background:var(--page)}
  <div class="actions"><button id="restoreColors" class="link">Restablecer</button><button onclick="$('palette').close()">Cancelar</button><button id="saveColors" class="primary">Guardar</button></div>
 </dialog>
 <main>
-<aside><button id="studentButton" aria-label="Cambiar perfil de alumno" aria-haspopup="dialog">Mi progreso ▾</button><small id="libraryStatus" role="status"></small><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><small role="status" id="blockNotice"></small><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div><div class="quickReports"><button data-report="balance" aria-haspopup="dialog">Balance</button><button data-report="pyg" aria-haspopup="dialog">PyG</button></div><button id="showSummary" class="link">Ver resultados</button></div><div id="list"></div></aside>
+<aside><button id="studentButton" aria-label="Cambiar perfil de alumno" aria-haspopup="dialog">Mi progreso ▾</button><small id="syncInfo" role="status"></small><button class="link" hidden id="syncAgain">Reintentar guardado</button><small id="libraryStatus" role="status"></small><div class="library"><label>Bloque de ejercicios<select id="pick"></select></label><button class="link" id="upload" data-icon="plus">Subir bloque</button></div><div class="progress"><small role="status" id="blockNotice"></small><div class="flex"><h2>Ejercicios</h2><button id="mobile" class="link" aria-expanded="false">Ver lista ▾</button></div><p class="flex muted"><span id="count"></span><strong id="percent"></strong></p><div class="track"><div id="fill"></div></div><div class="quickReports"><button data-report="balance" aria-haspopup="dialog">Balance</button><button data-report="pyg" aria-haspopup="dialog">PyG</button></div><button id="showSummary" class="link">Ver resultados</button></div><div id="list"></div></aside>
 <section>
 <div class="hero"><div style="flex:1"><div class="tag" id="tag"></div><h1 id="title"></h1><p id="question"></p></div>
 <!-- Ilustración vectorial de una factura y mercancías -->
@@ -254,6 +264,7 @@ body{background:var(--page)}
  <li><b>Comprueba los totales.</b> La diferencia debe ser cero. Para hacer cálculos, pulsa la calculadora de la barra del asiento. Por ejemplo, 200 × 21 % = 42. La tecla C reinicia la calculadora y Esc la cierra. Si necesitas orientación, pulsa «Pista».</li>
  <li><b>Pulsa «Validar asiento».</b> Se revisan las cuentas, la columna y los importes en cualquier orden. Si hay errores, lee la explicación, corrige los apuntes y vuelve a validar. Cuando aciertes, puedes seguir con otro ejercicio o practicar de nuevo.</li>
  </ol>
+ <p id="authHelp" hidden><b>Cuenta personal.</b> Abre «Iniciar sesión» para crear un usuario de 3 a 32 caracteres con letras sin tilde, números, punto o guion bajo y una contraseña de al menos 10 caracteres. Guarda la contraseña, ya que el registro no usa correo y no hay recuperación por email. Al acceder a una cuenta vacía puedes copiar el perfil local elegido. Espera a ver «Progreso sincronizado» antes de cambiar de dispositivo. Usa un dispositivo a la vez y cierra sesión al terminar. Si la web se recarga, vuelve a iniciar sesión.</p>
  <p><b>Perfiles de alumno.</b> Abre «Mi progreso» para crear un perfil local o cambiar de alumno. Los intentos, puntuaciones, borradores y el Mayor de cada perfil se conservan en este navegador, sin contraseña ni sincronización entre dispositivos.</p>
  <p><b>Balance y PyG.</b> Los botones del menú y de la lista de ejercicios muestran los saldos calculados a partir de tus asientos correctos. Si existe una plantilla, puedes abrirla para practicar. La consulta pausa el reloj.</p>
  <p><b>Libro Mayor.</b> Abre «Libro Mayor» junto al cronómetro o en el menú. Busca una cuenta y despliega sus movimientos. Se incluye una sola vez cada ejercicio de diario completado correctamente, en el orden del bloque. En «Mayor» dentro de las plantillas, la PyG excluye regularización y cierre, y el balance excluye el cierre. La consulta pausa el reloj. Los ejercicios independientes de un bloque también se acumulan aunque no pertenezcan a un mismo ciclo.</p>
@@ -292,9 +303,24 @@ body{background:var(--page)}
 <!-- Alumnos locales y consulta de cuentas anuales del bloque activo -->
 <dialog id="studentDialog" aria-labelledby="studentTitle">
  <div class="flex"><h2 id="studentTitle">Perfil de alumno</h2><form method="dialog"><button>Cerrar</button></form></div>
+ <div id="cloudPanel" hidden>
+  <form id="loginForm" method="post">
+   <fieldset id="loginFields">
+    <legend>Accede desde cualquier dispositivo</legend>
+    <label>Usuario<input id="loginEmail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required pattern="[a-zA-Z0-9_][a-zA-Z0-9._]{1,30}[a-zA-Z0-9_]" minlength="3" maxlength="32" placeholder="Ej. ana_25" title="De 3 a 32 caracteres. Usa letras sin tilde, números, guion bajo o puntos interiores."></label>
+    <small>Elige un alias sin espacios. Guarda tu contraseña, no hay recuperación por correo.</small>
+    <label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="Mínimo 10 caracteres"></label>
+    <label class="copyLine"><input id="copyLocal" type="checkbox">Copiar el progreso y los bloques del perfil local seleccionado solo si mi cuenta está vacía.</label>
+    <div class="actions"><button id="login" class="primary">Iniciar sesión</button><button id="register">Crear cuenta</button></div>
+   </fieldset>
+  </form>
+  <div id="signedIn" hidden><b id="accountEmail"></b><p>El progreso se guarda en tu cuenta. En un dispositivo compartido, cierra sesión al terminar.</p><button id="logout">Cerrar sesión</button></div>
+  <p id="accountMessage" role="status"></p>
+ </div>
+ <div id="localControls">
  <p>Elige tu perfil antes de practicar. El progreso se guarda en este navegador. Cualquier persona que use este navegador puede cambiar de perfil.</p>
  <label>Perfil local<select id="studentList"></select></label><button class="primary" id="useStudent">Usar perfil</button>
- <form id="newStudent"><label>Nuevo perfil<input id="studentName" maxlength="36" placeholder="Escribe un alias" required></label><button>Crear y usar perfil</button><p role="alert" id="studentError"></p></form>
+ <form id="newStudent"><label>Nuevo perfil<input id="studentName" maxlength="36" placeholder="Escribe un alias" required></label><button>Crear y usar perfil</button><p role="alert" id="studentError"></p></form></div>
 </dialog>
 <dialog id="reportDialog" aria-labelledby="reportTitle">
  <div class="flex"><h2 id="reportTitle"></h2><form method="dialog"><button>Cerrar</button></form></div>
@@ -316,6 +342,7 @@ body{background:var(--page)}
 <label>Selecciona el archivo JSON para importarlo en este navegador.<input id="file" type="file" accept=".json,application/json"></label>
 <p id="message" role="alert"></p><form method="dialog"><button>Cerrar</button></form></dialog>
 <datalist id="accounts"></datalist>
+<script src="vendor/supabase/supabase.js"></script>
 <script>
 const $=id=>document.getElementById(id)
 const icons={calculator:'M4 2h16v20H4zM8 7h8M8 12h1m3 0h1m3 0h1M8 17h1m3 0h1m3 0h1',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',check:'M4 12l5 5L20 6',reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',bulb:'M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 6 0 0 1 14 0c0 5-4 5-4 8z',plus:'M12 4v16M4 12h16',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',grid:'M3 4h18v16H3zM3 9h18M10 9v11'}
@@ -384,15 +411,16 @@ let active,cases,current=0,done,drafts
 function loadProgress(block){
  if(!block.practice){
   let state
-  try{state=JSON.parse(localStorage.getItem(block.key+'.scores'))}catch{}
+  try{state=JSON.parse(progressStore().getItem(block.key+'.scores'))}catch{}
   block.practice=state?.practice||{}
   block.drafts=state?.drafts||{}
   // Al recargar, vuelve al ejercicio interrumpido si se guardó una pausa manual.
   if(Number.isInteger(state?.pausedAt)&&block.items[state.pausedAt])block.last=state.pausedAt
+  else if(Number.isInteger(state?.current)&&block.items[state.current])block.last=state.current
  }
  if(!block.done){
   let saved=[]
-  try{saved=JSON.parse(localStorage.getItem(block.key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<block.items.length)}catch{}
+  try{saved=JSON.parse(progressStore().getItem(block.key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<block.items.length)}catch{}
   block.done=new Set(saved)
  }
 }
@@ -411,7 +439,7 @@ function switchBlock(index){
  names={...catalog,...active.extra}
  $('accounts').replaceChildren(...Object.keys(names).sort().map(c=>new Option(label(c),label(c))))
  $('pick').value=index
- try{localStorage[prefix()+'diarioSelected']=active.key}catch{}
+ try{progressStore()[prefix()+'diarioSelected']=active.key}catch{}
  openCase(active.last||0)
 }
 function refreshPicker(){
@@ -654,7 +682,7 @@ function importBlock(data,shared=false){
  const previous=library[index]
  if(!shared&&previous?.shared)throw Error('Ese nombre pertenece a un bloque público. Usa «Publicar para todos» para actualizarlo o elige otro nombre para tu copia privada.')
  block.shared=shared
- if(shared&&previous){try{if(localStorage.getItem(previous.key+'.data')===JSON.stringify(data)){previous.shared=true;return}}catch{}}
+ if(shared&&previous){try{if(progressStore().getItem(previous.key+'.data')===JSON.stringify(data)){previous.shared=true;return}}catch{}}
  if(previous){
   block.key=previous.key
   if(previous===active){previous.last=current;pause()}
@@ -685,12 +713,12 @@ function importBlock(data,shared=false){
  const undo=[]
  try{
   for(const [k,value] of writes){
-   const old=localStorage.getItem(k)
-   localStorage.setItem(k,value)
+   const old=progressStore().getItem(k)
+   progressStore().setItem(k,value)
    undo.push([k,old])
   }
  }catch{
-  for(const [k,v] of undo.reverse())if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)
+  for(const [k,v] of undo.reverse())if(v===null)progressStore().removeItem(k);else progressStore().setItem(k,v)
   resume()
   throw Error('No se pudo guardar el bloque. Comprueba el espacio y los permisos del navegador.')
  }
@@ -842,7 +870,7 @@ function checkpoint(){
  if(since!==null){const now=performance.now();t.ms+=now-since;since=now}
 }
 function persist(){
- try{localStorage.setItem(active.key+'.scores',JSON.stringify({practice:active.practice,drafts,pausedAt:timing().paused?current:null}))}
+ try{progressStore().setItem(active.key+'.scores',JSON.stringify({practice:active.practice,drafts,current,pausedAt:timing().paused?current:null}));scheduleCloud()}
  catch{$('statusSave').hidden=false}
 }
 function pause(){
@@ -993,7 +1021,7 @@ function add(a,v=[]){
  r.innerHTML='<small></small><input list="accounts" autocomplete="off" placeholder="Código o nombre de cuenta"><input inputmode="decimal"><input inputmode="decimal"><button class="plain" title="Eliminar fila">'+icon('trash')+'</button>'
  a.querySelector('.rows').append(r)
  fields(r).forEach((f,i)=>f.value=v[i]||'')
- r.querySelector('button').onclick=()=>{r.remove();if(!lines(a).length)add(a);update()}
+ r.querySelector('button').onclick=()=>{r.remove();if(!lines(a).length)add(a);update();if(account){saveDraft();persist()}}
  update()
  return fields(r)[0]
 }
@@ -1078,7 +1106,7 @@ function validate(restoring=false){
  $('validate').disabled=true
  saveDraft()
  persist()
- if(ok){done.add(current);try{localStorage[active.key]=JSON.stringify([...done])}catch{}menu()}
+ if(ok){done.add(current);try{progressStore()[active.key]=JSON.stringify([...done])}catch{}menu()}
  const box=$('feedback')
  box.innerHTML='<div class="result '+(ok?'ok':'')+'">'+card+errors.join('')+(ok&&done.size===cases.length?dashboard():'')+solutions.join('')+'</div><button id="continue" class="primary">'+(ok?(done.size===cases.length?'Ver resultados':'Siguiente ejercicio →'):'Volver a intentarlo')+'</button>'
  $('continue').onclick=()=>{
@@ -1143,7 +1171,7 @@ calc.onkeydown=e=>{
 $('entries').addEventListener('click',e=>{
  if(e.target.closest('.calcButton'))calc.showModal()
 })
-$('entries').oninput=update
+$('entries').oninput=()=>{update();if(account){checkpoint();saveDraft();persist()}}
 $('clear').onclick=()=>{if(timing().finished)return $('repeat').click();$('entries').innerHTML='';delete drafts[current];openCase(current)}
 $('validate').onclick=()=>validate()
 $('tip').onclick=()=>{if(!timing().finished){timing().hint=true;checkpoint();persist();indicators()}$('hint').hidden=!$('hint').hidden;$('tip').setAttribute('aria-expanded',!$('hint').hidden);if(!$('hint').hidden)$('hint').scrollIntoView({block:'nearest'})}
@@ -1247,26 +1275,185 @@ try{
  students.push(...others.filter(p=>typeof p.name==='string'&&/^[a-f0-9-]{36}$/.test(p.id)))
  student=students.find(p=>p.id===localStorage.diarioStudent)?.id||''
 }catch{}
-const prefix=()=>student?'student.'+student+'.':''
+const prefix=()=>!account&&student?'student.'+student+'.':''
+// El proveedor gestiona contraseñas y sesiones. Solo se utiliza una clave publicable.
+const cloudConfig={url:'https://bpvtbfttaliedzqkvfxw.supabase.co',key:'sb_publishable_hMW0JAx_jK1xaUtBAClKaw_UgZub7_t'}
+let client=null,account=null,cloudStorage=null,cloudRevision=0,dirty=false,writing=null,syncTimeout,conflict=false
+const progressStore=()=>cloudStorage||localStorage
+function memoryStore(snapshot){
+ const store=Object.create(null)
+ for(const [k,v] of Object.entries(snapshot)){
+  if(/^diario(?:CFGS(?:\.scores|\.data)?|Selected|\.repas5(?:\.scores|\.data)?|\.custom\.[a-f0-9-]+(?:\.scores|\.data)?)$/.test(k)&&typeof v==='string')store[k]=v
+ }
+ Object.defineProperties(store,{
+  getItem:{value:k=>store[k]??null},setItem:{value:(k,v)=>store[k]=String(v)},removeItem:{value:k=>delete store[k]}
+ })
+ return store
+}
+function snapshotLocal(){
+ const result={}
+ const keys=[...library.flatMap(b=>[b.key,b.key+'.scores',b.key+'.data']),prefix()+'diarioSelected']
+ for(const key of keys){
+  const value=localStorage.getItem(key)
+  if(value!==null)result[key.slice(prefix().length)]=key.endsWith('diarioSelected')?value.slice(prefix().length):value
+ }
+ return result
+}
+function syncLabel(msg){
+ $('syncInfo').textContent=msg
+ $('syncAgain').hidden=!account||!dirty||conflict
+}
+function scheduleCloud(){
+ if(!account||conflict)return
+ dirty=true
+ clearTimeout(syncTimeout)
+ syncLabel('Guardando…')
+ syncTimeout=setTimeout(flushCloud,650)
+}
+// Una revisión por alumno evita que una pestaña antigua sobrescriba el trabajo nuevo.
+async function flushCloud(){
+ if(writing)return writing
+ if(!account||conflict||!dirty)return !conflict
+ clearTimeout(syncTimeout)
+ writing=(async()=>{
+  while(dirty){
+   dirty=false
+   const snapshot={...cloudStorage}
+   try{
+    const table=client.from('diario_progress')
+    const request=cloudRevision?table.update({snapshot,revision:cloudRevision+1,updated_at:new Date().toISOString()}).eq('student_id',account.id).eq('revision',cloudRevision):table.insert({student_id:account.id,snapshot})
+    const {data,error}=await request.select('revision').maybeSingle()
+    if(error&&error.code!=='23505')throw error
+    if(!data||error){
+     conflict=true;dirty=true
+     syncLabel('Hay cambios en otro dispositivo. Vuelve a entrar para cargar la última versión. Los cambios de esta pestaña no se han enviado.')
+     return false
+    }
+    cloudRevision=data.revision
+   }catch{
+    dirty=true
+    syncLabel('Sin guardar. Comprueba tu conexión y vuelve a intentarlo antes de salir.')
+    return false
+   }
+  }
+  syncLabel('Progreso sincronizado')
+  return true
+ })()
+ try{return await writing}finally{writing=null}
+}
+function accountView(){
+ $('loginForm').hidden=!!account
+ $('localControls').hidden=!!account
+ $('signedIn').hidden=!account
+ $('accountEmail').textContent=account?.email.split('@')[0]||''
+ $('loginEmail').value=''
+ $('accountMessage').textContent=''
+ $('loginPassword').value=''
+}
+function resetPrivateUI(){
+ // Retira resultados y movimientos del alumno anterior de los cuadros de consulta.
+ for(const id of ['overview','ledgerRows','reportBody','ledgerName','reportName','reportInfo','reportNote','ledgerInfo','feedback'])$(id).replaceChildren()
+ $('ledgerSearch').value=''
+ calculate('C')
+}
+async function enterAccount(session,copy){
+ const {data,error}=await client.from('diario_progress').select('snapshot,revision').eq('student_id',session.user.id).maybeSingle()
+ if(error)throw error
+ const state=data?.snapshot??(copy?snapshotLocal():{})
+ active=null
+ $('entries').replaceChildren()
+ resetPrivateUI()
+ account=session.user
+ cloudRevision=data?.revision||0
+ cloudStorage=memoryStore(state)
+ dirty=false;conflict=false
+ accountView()
+ $('studentDialog').close()
+ chooseStudent(student)
+ await flushCloud()
+}
+async function leaveAccount(){
+ if(!account)return
+ if(!await flushCloud()&&!confirm('Hay cambios sin guardar. ¿Salir y descartar solo los cambios pendientes de esta pestaña?'))return
+ clearTimeout(syncTimeout)
+ account=null;dirty=false;conflict=false
+ active=null
+ $('entries').replaceChildren()
+ cloudStorage=null
+ resetPrivateUI()
+ syncLabel('')
+ accountView()
+ $('studentDialog').close()
+ chooseStudent(student)
+ const old=client
+ client=null
+ try{await old.auth.signOut({scope:'local'})}catch{}finally{old.auth.stopAutoRefresh()}
+}
+function getClient(){
+ if(!client)client=window.supabase.createClient(cloudConfig.url,cloudConfig.key,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true}})
+ return client
+}
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault()
+ const signup=e.submitter?.id==='register'
+ // Supabase Auth usa el alias normalizado en un dominio reservado sin buzones reales.
+ const alias=$('loginEmail').value.trim().toLowerCase()
+ if(alias.includes('..')){$('accountMessage').textContent='Evita los puntos consecutivos en el usuario.';return}
+ const payload={email:alias+'@alumno.diariocontable.invalid',password:$('loginPassword').value}
+ const copy=$('copyLocal').checked
+ $('loginPassword').value=''
+ $('accountMessage').textContent='Conectando…'
+ $('loginFields').disabled=true
+ $('studentDialog').dataset.busy='1'
+ $('localControls').inert=true
+ $('studentDialog').querySelector('form[method="dialog"]').inert=true
+ try{
+  const auth=getClient().auth
+  const {data,error}=signup?await auth.signUp(payload):await auth.signInWithPassword(payload)
+  if(error){
+   $('accountMessage').textContent=signup?'No se pudo crear la cuenta. Prueba con otro usuario o inicia sesión si ya tienes cuenta.':'No se pudo acceder. Comprueba el usuario y la contraseña.'
+   return
+  }
+  if(!data.session){$('accountMessage').textContent='No se ha podido abrir la sesión. Prueba a iniciar sesión con tu usuario.';return}
+  await enterAccount(data.session,copy)
+ }catch{
+  $('accountMessage').textContent='No se pudo conectar con el servicio de progreso. Vuelve a intentarlo.'
+ }finally{
+  $('loginFields').disabled=false
+  $('localControls').inert=false
+  $('studentDialog').querySelector('form[method="dialog"]').inert=false
+  delete $('studentDialog').dataset.busy
+ }
+}
+$('studentDialog').oncancel=e=>{if($('studentDialog').dataset.busy)e.preventDefault()}
+$('logout').onclick=leaveAccount
+$('syncAgain').onclick=flushCloud
+$('cloudPanel').hidden=$('authHelp').hidden=!cloudConfig
+window.addEventListener('online',flushCloud)
+window.addEventListener('beforeunload',e=>{
+ if(account&&(dirty||writing)){e.preventDefault();e.returnValue=''}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&account)flushCloud()})
+
 const originalBlocks=library.map(b=>({...b}))
 function chooseStudent(id){
  if(active){pause();active=null;$('entries').replaceChildren()}
  student=id
  try{localStorage.diarioStudent=id}catch{}
- $('studentButton').textContent=students.find(s=>s.id===id).name+' ▾'
+ $('studentButton').textContent=account?account.email.split('@')[0]+' ▾':(cloudConfig?'Iniciar sesión · ':'')+students.find(s=>s.id===id).name+' ▾'
  $('studentList').replaceChildren(...students.map(s=>new Option(s.name,s.id)))
  $('studentList').value=id
  library.splice(0,library.length,...originalBlocks.map(b=>({...b,key:prefix()+b.key})))
  let last=''
  try{
   for(const [index,b] of library.entries()){
-   const raw=localStorage.getItem(b.key+'.data')
+   const raw=progressStore().getItem(b.key+'.data')
    if(raw)try{library[index]=parseBlock(JSON.parse(raw),b.key)}catch{}
   }
-  for(const k of Object.keys(localStorage).filter(k=>k.startsWith(prefix()+'diario.custom.')&&k.endsWith('.data'))){
-   try{library.push(parseBlock(JSON.parse(localStorage[k]),k.slice(0,-5)))}catch{}
+  for(const k of Object.keys(progressStore()).filter(k=>k.startsWith(prefix()+'diario.custom.')&&k.endsWith('.data'))){
+   try{library.push(parseBlock(JSON.parse(progressStore()[k]),k.slice(0,-5)))}catch{}
   }
-  last=localStorage.getItem(prefix()+'diarioSelected')
+  last=progressStore().getItem(prefix()+'diarioSelected')
  }catch{}
  // La actualización se hace antes de abrir el ejercicio para evitar saltos y pérdidas de borradores.
  for(const data of sharedFiles){
@@ -1282,8 +1469,11 @@ function chooseStudent(id){
  }
  refreshPicker()
  switchBlock(Math.max(0,library.findIndex(b=>b.key===last)))
+ $('studentDialog').scrollTop=0
 }
 $('studentButton').onclick=()=>{
+ accountView()
+ $('copyLocal').checked=false
  pause()
  $('studentName').value=''
  $('studentError').textContent=''
